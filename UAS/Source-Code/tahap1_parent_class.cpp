@@ -1,0 +1,47 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+const double TOLERANSI_TETAP = 5.0;
+const double TOLERANSI_VARIABEL = 10.0;
+
+class KomponenAnggaran {
+private:
+    string kode;
+    string nama;
+    double anggaranRencana;
+    double realisasi;
+    double selisih;
+    double persenPenyimpangan;
+    string status;
+    string keterangan;
+
+public:
+    KomponenAnggaran(string kode, string nama, double anggaranRencana, double realisasi) {
+        this->kode = kode;
+        this->nama = nama;
+        this->anggaranRencana = anggaranRencana;
+        this->realisasi = realisasi;
+        this->selisih = 0.0;
+        this->persenPenyimpangan = 0.0;
+        this->status = "-";
+        this->keterangan = "-";
+    }
+
+    virtual ~KomponenAnggaran() {}
+
+    virtual double getToleransi() const = 0;
+    virtual string getJenis() const = 0;
+    virtual string infoKhusus() const = 0;
+
+    string getKode() const { return kode; }
+    string getNama() const { return nama; }
+    double getAnggaranRencana() const { return anggaranRencana; }
+    double getRealisasi() const { return realisasi; }
+    double getSelisih() const { return selisih; }
+    double getPersenPenyimpangan() const { return persenPenyimpangan; }
+    string getStatus() const { return status; }
+    string getKeterangan() const { return keterangan; }
+};
