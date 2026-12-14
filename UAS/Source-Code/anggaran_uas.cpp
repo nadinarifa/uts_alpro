@@ -272,6 +272,21 @@ private:
         return true;
     }
 
+    void tampilHeaderTabel() const {
+        cout << string(130, '-') << endl;
+        cout << left << setw(4) << "No"
+             << setw(7) << "Kode"
+             << setw(22) << "Nama Komponen"
+             << setw(10) << "Jenis"
+             << right << setw(14) << "Rencana (Rp)"
+             << setw(14) << "Realisasi(Rp)"
+             << setw(14) << "Selisih (Rp)"
+             << setw(9) << "Simp.(%)"
+             << left << "  " << setw(19) << "Status"
+             << setw(15) << "Keterangan" << endl;
+        cout << string(130, '-') << endl;
+    }
+
 public:
     AnggaranManager() {
         jumlahData = 0;
@@ -334,13 +349,37 @@ public:
             cout << "[GAGAL] Terjadi kesalahan saat menyimpan komponen." << endl;
         }
     }
+
+    void tampilkanSemua() const {
+        cout << endl << "=== DAFTAR SELURUH KOMPONEN ANGGARAN ===" << endl;
+        if (jumlahData == 0) {
+            cout << "[INFO] Array masih kosong. Belum ada komponen anggaran yang tersimpan." << endl;
+            return;
+        }
+
+        tampilHeaderTabel();
+        int jumlahTetap = 0;
+        int jumlahVariabel = 0;
+        for (int i = 0; i < jumlahData; i++) {
+            daftarData[i]->tampilBaris(i + 1);
+            if (daftarData[i]->getJenis() == "Tetap") {
+                jumlahTetap++;
+            } else {
+                jumlahVariabel++;
+            }
+        }
+        cout << string(130, '-') << endl;
+        cout << "Total data tersimpan: " << jumlahData << "/" << KAPASITAS_MAKS
+             << " (Komponen Tetap: " << jumlahTetap
+             << ", Komponen Variabel: " << jumlahVariabel << ")" << endl;
+    }
 };
 
 int main() {
     cout << fixed << setprecision(2);
     AnggaranManager manager;
+    manager.tampilkanSemua();
     manager.muatDataContoh();
-    cout << "Data contoh dimuat. Jumlah data: "
-         << manager.getJumlahData() << "/" << KAPASITAS_MAKS << endl;
+    manager.tampilkanSemua();
     return 0;
 }
