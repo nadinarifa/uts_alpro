@@ -392,12 +392,57 @@ public:
              << " (urutan ke-" << (idx + 1) << "):" << endl;
         daftarData[idx]->tampilDetail();
     }
+
+    void ubahData() {
+        cout << endl << "=== UBAH REALISASI KOMPONEN ===" << endl;
+        if (jumlahData == 0) {
+            cout << "[INFO] Array masih kosong. Tidak ada data yang dapat diubah." << endl;
+            return;
+        }
+
+        string kode = bacaTeks("Masukkan kode komponen yang akan diubah (misal T03): ");
+        int idx = cariIndex(kode);
+        if (idx == -1) {
+            cout << "[INFO] Komponen dengan kode '" << kode << "' tidak ditemukan." << endl;
+            return;
+        }
+
+        cout << endl << "--- Data Komponen Saat Ini ---" << endl;
+        daftarData[idx]->tampilDetail();
+        cout << endl;
+
+        double realisasiBaru = bacaAngka("Masukkan realisasi baru (Rp, >= 0): ", 0.0, false);
+        if (daftarData[idx]->setRealisasi(realisasiBaru)) {
+            cout << endl << "[BERHASIL] Realisasi komponen '" << kode
+                 << "' berhasil diperbarui dan dihitung ulang." << endl;
+            cout << "--- Data Komponen Setelah Diubah ---" << endl;
+            daftarData[idx]->tampilDetail();
+        } else {
+            cout << "[GAGAL] Realisasi baru tidak valid (negatif ditolak)." << endl;
+        }
+    }
+
+    void hitungUlangSemua() {
+        cout << endl << "=== HITUNG ULANG SELURUH KOMPONEN ===" << endl;
+        if (jumlahData == 0) {
+            cout << "[INFO] Array masih kosong. Belum ada komponen untuk dihitung ulang." << endl;
+            return;
+        }
+
+        for (int i = 0; i < jumlahData; i++) {
+            daftarData[i]->hitung();
+        }
+        cout << "[BERHASIL] Seluruh " << jumlahData
+             << " komponen anggaran telah dihitung ulang." << endl;
+        tampilkanSemua();
+    }
 };
 
 int main() {
     cout << fixed << setprecision(2);
     AnggaranManager manager;
     manager.muatDataContoh();
-    manager.cariData();
+    manager.ubahData();
+    manager.hitungUlangSemua();
     return 0;
 }
