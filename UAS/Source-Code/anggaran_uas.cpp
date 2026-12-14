@@ -568,13 +568,105 @@ public:
         cout << "KONDISI KEGIATAN KESELURUHAN   : " << kondisiKegiatan << endl;
         cout << "======================================================================" << endl;
     }
+
+    void informasiAplikasi() const {
+        cout << endl << "======================================================================" << endl;
+        cout << "                         INFORMASI APLIKASI                           " << endl;
+        cout << "======================================================================" << endl;
+        cout << "Nama Aplikasi   : Sistem Manajemen Anggaran Kegiatan Versi 2.0 (UAS)" << endl;
+        cout << "Mata Kuliah     : Algoritma dan Pengantar Pemrograman (SSI1144)" << endl;
+        cout << "Program Studi   : Sistem Informasi - Universitas Ma Chung" << endl;
+        cout << "Studi Kasus     : 09 - Manajemen Anggaran Kegiatan Mahasiswa" << endl;
+        cout << "Kelompok 09     : 1. Nadin Arifa Salsabila (322610009)" << endl;
+        cout << "                     [Parent/Child Class, Hitung, Validasi]" << endl;
+        cout << "                  2. Bryant Anthony Kores Obhetan (322610003)" << endl;
+        cout << "                     [AnggaranManager, Array, Menu, Cari, Ubah, Rekap]" << endl;
+        cout << endl << "--- Aturan Bisnis & Struktur Class ---" << endl;
+        cout << "- Parent Class  : KomponenAnggaran (abstract, encapsulation private)" << endl;
+        cout << "- Child Class 1 : KomponenTetap (toleransi kelebihan <= " << TOLERANSI_TETAP << "%)" << endl;
+        cout << "- Child Class 2 : KomponenVariabel (toleransi kelebihan <= " << TOLERANSI_VARIABEL << "%)" << endl;
+        cout << "- Class Pengelola: AnggaranManager (array of objects, maks " << KAPASITAS_MAKS << " data)" << endl;
+        cout << "- Ketentuan     : Kode komponen unik; realisasi >= 0; rencana > 0." << endl;
+        cout << "                  Data tersimpan di memori selama program berjalan." << endl;
+        cout << "======================================================================" << endl;
+    }
 };
+
+void tampilkanMenu(int jumlahData) {
+    cout << endl << "======================================================================" << endl;
+    cout << "      SISTEM MANAJEMEN ANGGARAN KEGIATAN VERSI 2.0 (KASUS 09)         " << endl;
+    cout << "                [Data Tersimpan: " << jumlahData << "/" << KAPASITAS_MAKS << " Komponen]                   " << endl;
+    cout << "======================================================================" << endl;
+    cout << "1. Tambahkan Komponen" << endl;
+    cout << "2. Tampilkan Seluruh Komponen" << endl;
+    cout << "3. Cari Komponen" << endl;
+    cout << "4. Ubah Realisasi" << endl;
+    cout << "5. Hitung Ulang Seluruh Komponen" << endl;
+    cout << "6. Tampilkan Rekapitulasi" << endl;
+    cout << "7. Informasi Aplikasi" << endl;
+    cout << "8. Keluar" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+}
 
 int main() {
     cout << fixed << setprecision(2);
     AnggaranManager manager;
-    manager.tampilkanRekapitulasi();
-    manager.muatDataContoh();
-    manager.tampilkanRekapitulasi();
+
+    cout << "======================================================================" << endl;
+    cout << "    SELAMAT DATANG DI SISTEM MANAJEMEN ANGGARAN KEGIATAN VERSI 2.0    " << endl;
+    cout << "======================================================================" << endl;
+
+    while (true) {
+        string muat = bacaTeks("Muat 10 data contoh komponen anggaran awal? (y/t): ");
+        if (muat == "y" || muat == "Y") {
+            manager.muatDataContoh();
+            cout << "[INFO] " << manager.getJumlahData()
+                 << " data contoh komponen berhasil dimuat ke array." << endl;
+            break;
+        } else if (muat == "t" || muat == "T") {
+            cout << "[INFO] Aplikasi dimulai dengan array kosong (0/" << KAPASITAS_MAKS << ")." << endl;
+            break;
+        } else {
+            cout << "[PERINGATAN] Pilihan tidak valid. Ketik 'y' atau 't'." << endl;
+        }
+    }
+
+    int pilihan = 0;
+    do {
+        tampilkanMenu(manager.getJumlahData());
+        pilihan = bacaPilihan("Pilih menu (1-8): ", 1, 8);
+
+        switch (pilihan) {
+            case 1:
+                manager.tambahData();
+                break;
+            case 2:
+                manager.tampilkanSemua();
+                break;
+            case 3:
+                manager.cariData();
+                break;
+            case 4:
+                manager.ubahData();
+                break;
+            case 5:
+                manager.hitungUlangSemua();
+                break;
+            case 6:
+                manager.tampilkanRekapitulasi();
+                break;
+            case 7:
+                manager.informasiAplikasi();
+                break;
+            case 8:
+                cout << endl << "Terima kasih telah menggunakan Sistem Manajemen Anggaran Kegiatan v2.0." << endl;
+                cout << "Program ditutup." << endl;
+                break;
+            default:
+                cout << "[PERINGATAN] Pilihan menu tidak tersedia." << endl;
+                break;
+        }
+    } while (pilihan != 8);
+
     return 0;
 }
