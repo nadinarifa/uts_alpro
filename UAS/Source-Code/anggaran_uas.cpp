@@ -373,13 +373,31 @@ public:
              << " (Komponen Tetap: " << jumlahTetap
              << ", Komponen Variabel: " << jumlahVariabel << ")" << endl;
     }
+
+    void cariData() const {
+        cout << endl << "=== CARI KOMPONEN ANGGARAN ===" << endl;
+        if (jumlahData == 0) {
+            cout << "[INFO] Array masih kosong. Tidak ada data yang dapat dicari." << endl;
+            return;
+        }
+
+        string kode = bacaTeks("Masukkan kode komponen yang dicari (misal T03): ");
+        int idx = cariIndex(kode);
+        if (idx == -1) {
+            cout << "[INFO] Komponen dengan kode '" << kode << "' tidak ditemukan." << endl;
+            return;
+        }
+
+        cout << endl << "[DITEMUKAN] Data ditemukan pada indeks array ke-" << idx
+             << " (urutan ke-" << (idx + 1) << "):" << endl;
+        daftarData[idx]->tampilDetail();
+    }
 };
 
 int main() {
     cout << fixed << setprecision(2);
     AnggaranManager manager;
-    manager.tampilkanSemua();
     manager.muatDataContoh();
-    manager.tampilkanSemua();
+    manager.cariData();
     return 0;
 }
