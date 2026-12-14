@@ -1,0 +1,284 @@
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <string>
+
+using namespace std;
+
+const double TOLERANSI_TETAP = 5.0;
+const double TOLERANSI_VARIABEL = 10.0;
+const int KAPASITAS_MAKS = 50;
+
+// ============================================================================
+// FUNGSI BANTU VALIDASI INPUT KONSOL
+// ============================================================================
+
+string trimTeks(const string& teks) {
+    size_t awal = teks.find_first_not_of(" \t\r\n");
+    if (awal == string::npos) {
+        return "";
+    }
+    size_t akhir = teks.find_last_not_of(" \t\r\n");
+    return teks.substr(awal, akhir - awal + 1);
+}
+
+string bacaTeks(const string& prompt) {
+    string masukan;
+    while (true) {
+        cout << prompt;
+        if (!getline(cin, masukan)) {
+            cin.clear();
+            return "";
+        }
+        masukan = trimTeks(masukan);
+        if (!masukan.empty()) {
+            return masukan;
+        }
+        cout << "[PERINGATAN] Masukan tidak boleh kosong." << endl;
+    }
+}
+
+double bacaAngka(const string& prompt, double batasBawah, bool wajibLebihDariBatas) {
+    while (true) {
+        cout << prompt;
+        string baris;
+        if (!getline(cin, baris)) {
+            cin.clear();
+            return batasBawah;
+        }
+        baris = trimTeks(baris);
+        if (baris.empty()) {
+            cout << "[PERINGATAN] Masukan tidak boleh kosong. Harap isi dengan angka." << endl;
+            continue;
+        }
+
+        istringstream iss(baris);
+        double nilai = 0.0;
+        char sisa = '\0';
+        if (!(iss >> nilai) || (iss >> sisa)) {
+            cout << "[PERINGATAN] Input tidak valid. Harap masukkan angka yang benar." << endl;
+            continue;
+        }
+
+        if (wajibLebihDariBatas && nilai <= batasBawah) {
+            streamsize precLama = cout.precision();
+            cout << "[PERINGATAN] Nilai harus lebih dari " << fixed << setprecision(0) << batasBawah << "." << endl;
+            cout.precision(precLama);
+            continue;
+        }
+        if (!wajibLebihDariBatas && nilai < batasBawah) {
+            streamsize precLama = cout.precision();
+            cout << "[PERINGATAN] Nilai tidak boleh kurang dari " << fixed << setprecision(0) << batasBawah << " (tidak boleh negatif)." << endl;
+            cout.precision(precLama);
+            continue;
+        }
+        return nilai;
+    }
+}
+
+int bacaPilihan(const string& prompt, int minPilihan, int maxPilihan) {
+    while (true) {
+        cout << prompt;
+        string baris;
+        if (!getline(cin, baris)) {
+            cin.clear();
+            return maxPilihan;
+        }
+        baris = trimTeks(baris);
+        if (baris.empty()) {
+            cout << "[PERINGATAN] Pilihan tidak boleh kosong." << endl;
+            continue;
+        }
+
+        istringstream iss(baris);
+        int pilihan = 0;
+        char sisa = '\0';
+        if (!(iss >> pilihan) || (iss >> sisa)) {
+            cout << "[PERINGATAN] Pilihan harus berupa bilangan bulat (" << minPilihan << "-" << maxPilihan << ")." << endl;
+            continue;
+        }
+
+        if (pilihan < minPilihan || pilihan > maxPilihan) {
+            cout << "[PERINGATAN] Pilihan " << pilihan << " tidak tersedia. Pilih antara "
+                 << minPilihan << " sampai " << maxPilihan << "." << endl;
+            continue;
+        }
+        return pilihan;
+    }
+}
+
+// ============================================================================
+// HIERARKI CLASS KOMPONEN ANGGARAN (ANGGOTA 1 - NADIN)
+// ============================================================================
+
+class KomponenAnggaran {
+private:
+    string kode;
+    string nama;
+    double anggaranRencana;
+    double realisasi;
+    double selisih;
+    double persenPenyimpangan;
+    string status;
+    string keterangan;
+
+public:
+    KomponenAnggaran(string kode, string nama, double anggaranRencana, double realisasi) {
+        this->kode = kode;
+        this->nama = nama;
+        this->anggaranRencana = anggaranRencana;
+        this->realisasi = realisasi;
+        this->selisih = 0.0;
+        this->persenPenyimpangan = 0.0;
+        this->status = "-";
+        this->keterangan = "-";
+    }
+
+    virtual ~KomponenAnggaran() {}
+
+    virtual double getToleransi() const = 0;
+    virtual string getJenis() const = 0;
+    virtual string infoKhusus() const = 0;
+
+    string getKode() const { return kode; }
+    string getNama() const { return nama; }
+    double getAnggaranRencana() const { return anggaranRencana; }
+    double getRealisasi() const { return realisasi; }
+    double getSelisih() const { return selisih; }
+    double getPersenPenyimpangan() const { return persenPenyimpangan; }
+    string getStatus() const { return status; }
+    string getKeterangan() const { return keterangan; }
+
+    void hitung() {
+        selisih = realisasi - anggaranRencana;
+        persenPenyimpangan = (selisih / anggaranRencana) * 100.0;
+        keterangan = "-";
+
+        if (realisasi < anggaranRencana) {
+            status = "Hemat";
+        } else if (realisasi == anggaranRencana) {
+            status = "Tepat";
+        } else {
+            status = "Melebihi Anggaran";
+            if (selisih * 100.0 <= anggaranRencana * getToleransi()) {
+                keterangan = "Perlu Evaluasi";
+            } else {
+                keterangan = "Peringatan";
+            }
+        }
+    }
+
+    bool setRealisasi(double realisasiBaru) {
+        if (realisasiBaru < 0) {
+            return false;
+        }
+        realisasi = realisasiBaru;
+        hitung();
+        return true;
+    }
+
+    void tampilBaris(int nomor) const {
+        string namaPendek = nama;
+        if (namaPendek.length() > 21) {
+            namaPendek = namaPendek.substr(0, 21);
+        }
+        cout << left << setw(4) << nomor
+             << setw(7) << kode
+             << setw(22) << namaPendek
+             << setw(10) << getJenis()
+             << right << setw(14) << anggaranRencana
+             << setw(14) << realisasi
+             << setw(14) << selisih
+             << setw(9) << persenPenyimpangan
+             << left << "  " << setw(19) << status
+             << setw(15) << keterangan << endl;
+    }
+
+    void tampilDetail() const {
+        cout << "Kode                    : " << kode << endl;
+        cout << "Nama Komponen           : " << nama << endl;
+        cout << "Jenis                   : " << getJenis() << endl;
+        cout << "Toleransi               : " << getToleransi() << "%" << endl;
+        cout << "Anggaran Rencana        : Rp" << anggaranRencana << endl;
+        cout << "Realisasi               : Rp" << realisasi << endl;
+        cout << "Selisih                 : Rp" << selisih << endl;
+        cout << "Persentase Penyimpangan : " << persenPenyimpangan << "%" << endl;
+        cout << "Status                  : " << status << endl;
+        cout << "Keterangan              : " << keterangan << endl;
+        cout << "Catatan Jenis           : " << infoKhusus() << endl;
+    }
+};
+
+class KomponenTetap : public KomponenAnggaran {
+public:
+    KomponenTetap(string kode, string nama, double anggaranRencana, double realisasi)
+        : KomponenAnggaran(kode, nama, anggaranRencana, realisasi) {
+        hitung();
+    }
+
+    double getToleransi() const { return TOLERANSI_TETAP; }
+    string getJenis() const { return "Tetap"; }
+    string infoKhusus() const {
+        return "Biaya pasti (sewa, honor); batas toleransi ketat";
+    }
+};
+
+class KomponenVariabel : public KomponenAnggaran {
+public:
+    KomponenVariabel(string kode, string nama, double anggaranRencana, double realisasi)
+        : KomponenAnggaran(kode, nama, anggaranRencana, realisasi) {
+        hitung();
+    }
+
+    double getToleransi() const { return TOLERANSI_VARIABEL; }
+    string getJenis() const { return "Variabel"; }
+    string infoKhusus() const {
+        return "Biaya berubah mengikuti kebutuhan (konsumsi, dekorasi)";
+    }
+};
+
+// ============================================================================
+// CLASS PENGELOLA ANGGARAN MANAGER (ANGGOTA 2 - BRYANT)
+// ============================================================================
+
+class AnggaranManager {
+private:
+    KomponenAnggaran* daftarData[KAPASITAS_MAKS];
+    int jumlahData;
+
+    int cariIndex(const string& kode) const {
+        for (int i = 0; i < jumlahData; i++) {
+            if (daftarData[i]->getKode() == kode) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+public:
+    AnggaranManager() {
+        jumlahData = 0;
+        for (int i = 0; i < KAPASITAS_MAKS; i++) {
+            daftarData[i] = nullptr;
+        }
+    }
+
+    ~AnggaranManager() {
+        for (int i = 0; i < jumlahData; i++) {
+            delete daftarData[i];
+            daftarData[i] = nullptr;
+        }
+    }
+
+    int getJumlahData() const {
+        return jumlahData;
+    }
+};
+
+int main() {
+    cout << fixed << setprecision(2);
+    AnggaranManager manager;
+    cout << "Inisialisasi AnggaranManager berhasil. Jumlah data awal: "
+         << manager.getJumlahData() << "/" << KAPASITAS_MAKS << endl;
+    return 0;
+}
