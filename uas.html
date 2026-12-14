@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Manajemen Anggaran Kegiatan v2.0 - UAS Alpro (SSI1144)</title>
+  <meta name="description" content="Dokumentasi lengkap Proyek Ujian Akhir Semester Algoritma dan Pengantar Pemrograman (SSI1144) - Studi Kasus 09 Sistem Manajemen Anggaran Kegiatan Versi 2.0.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --secondary: #0ea5e9;
+      --accent: #10b981;
+      --bg-body: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+    [data-bs-theme="dark"] {
+      --bg-body: #0b1120;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    .navbar-custom {
+      background: rgba(15, 23, 42, 0.96) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      color: white;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #94a3b8 !important;
+    }
+    .nav-link:hover, .nav-link.active { color: #38bdf8 !important; }
+    .hero-section {
+      background: radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.28) 0%, transparent 50%),
+                  radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.22) 0%, transparent 50%),
+                  linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: white;
+      padding: 64px 0 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .content-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .custom-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .shot-img {
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      width: 100%;
+      height: auto;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    code, pre { font-family: var(--font-mono); font-size: 0.88rem; }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbarUas" data-bs-offset="90">
+
+  <nav class="navbar navbar-expand-xl navbar-dark navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-layers-fill text-info fs-4"></i>
+        <span class="fw-bold">Anggaran<span class="text-info">Alpro</span></span>
+        <span class="brand-badge">UAS v2.0</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarUas">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarUas">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 ms-xl-2">
+          <li class="nav-item"><a class="nav-link" href="#perbandingan">Perbandingan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kebutuhan">Kebutuhan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#diagram">Class Diagram</a></li>
+          <li class="nav-item"><a class="nav-link" href="#array">Array</a></li>
+          <li class="nav-item"><a class="nav-link" href="#oop">OOP</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fitur">Fitur &amp; Simulator</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pengujian">Pengujian</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontribusi">Kontribusi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ai">AI</a></li>
+          <li class="nav-item"><a class="nav-link" href="#release">Release</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="index.html" class="btn btn-outline-info btn-sm"><i class="bi bi-arrow-left"></i> Halaman UTS</a>
+          <a href="https://github.com/nadinarifa/uts_alpro" target="_blank" class="btn btn-outline-light btn-sm"><i class="bi bi-github"></i></a>
+          <button class="btn btn-outline-secondary btn-sm text-light" id="themeToggleBtn"><i class="bi bi-moon-stars-fill" id="themeIcon"></i></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-8">
+          <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-50 px-3 py-2 rounded-pill mb-3">
+            Ujian Akhir Semester &bull; SSI1144 Algoritma dan Pengantar Pemrograman &bull; Studi Kasus 09
+          </span>
+          <h1 class="display-5 fw-bold mb-3">Sistem Manajemen Anggaran Kegiatan Versi 2.0</h1>
+          <p class="lead text-light text-opacity-75 mb-4">
+            Transformasi program prosedural UTS menjadi aplikasi konsol C++ berbasis <strong>Array of Objects</strong> dan <strong>Object-Oriented Programming (OOP)</strong> dengan hierarki <code>KomponenAnggaran</code>, pewarisan <code>KomponenTetap</code> &amp; <code>KomponenVariabel</code>, serta pengelola <code>AnggaranManager</code>.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#fitur" class="btn btn-info text-dark fw-bold px-4"><i class="bi bi-play-circle-fill me-1"></i> Coba Simulator v2.0</a>
+            <a href="UAS/Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf" class="btn btn-warning text-dark fw-bold px-4"><i class="bi bi-file-earmark-pdf-fill me-1"></i> Unduh Laporan Akhir PDF</a>
+            <a href="UAS/Source-Code/anggaran_uas.cpp" class="btn btn-outline-light px-4"><i class="bi bi-file-code me-1"></i> Lihat Source Code Final</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="custom-card text-start">
+            <h6 class="fw-bold text-primary text-uppercase small mb-3"><i class="bi bi-people-fill me-1"></i> Kelompok 09 &bull; Sistem Informasi</h6>
+            <div class="mb-3 pb-2 border-bottom">
+              <div class="fw-bold">1. Nadin Arifa Salsabila <span class="text-muted fw-normal">(322610009)</span></div>
+              <div class="small text-muted">Parent/Child Class, Hitung, Validasi, Class Diagram, OOP</div>
+            </div>
+            <div class="mb-2">
+              <div class="fw-bold">2. Bryant Anthony Kores Obhetan <span class="text-muted fw-normal">(322610003)</span></div>
+              <div class="small text-muted">AnggaranManager, Array of Objects, Menu 1–8, Pencarian, Ubah, Rekap, Pengujian 15 Skenario</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. PERBANDINGAN UTS & UAS -->
+  <section id="perbandingan" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-arrow-left-right text-primary"></i> 1. Perbandingan UTS dan UAS</h2>
+      <p class="text-muted mb-4">Evaluasi 9 kekurangan utama pada program prosedural UTS dan peningkatan arsitektur menjadi aplikasi berbasis Array of Objects dan OOP pada versi UAS.</p>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="custom-card h-100">
+            <h5 class="fw-bold text-danger mb-3"><i class="bi bi-terminal me-1"></i> Versi UTS (Prosedural)</h5>
+            <img src="UAS/Perbandingan_UTS_&_UAS/gambar/uts_input_hasil.png" alt="Input dan Hasil UTS" class="shot-img mb-3">
+            <img src="UAS/Perbandingan_UTS_&_UAS/gambar/uts_rekap.png" alt="Rekap UTS" class="shot-img">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="custom-card h-100">
+            <h5 class="fw-bold text-success mb-3"><i class="bi bi-layers me-1"></i> Versi UAS 2.0 (Array &amp; OOP)</h5>
+            <img src="UAS/Perbandingan_UTS_&_UAS/gambar/uas_menu_utama.png" alt="Menu Utama UAS" class="shot-img mb-3">
+            <img src="UAS/Perbandingan_UTS_&_UAS/gambar/uas_tampil_semua.png" alt="Tampil Seluruh Komponen UAS" class="shot-img mb-3">
+            <img src="UAS/Perbandingan_UTS_&_UAS/gambar/uas_rekap.png" alt="Rekap UAS" class="shot-img">
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-card mb-4">
+        <h5 class="fw-bold mb-3">Evaluasi Kekurangan UTS &amp; Perbaikan UAS</h5>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle small">
+            <thead class="table-light">
+              <tr><th>Bagian UTS</th><th>Kekurangan</th><th>Dampak</th><th>Perbaikan UAS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Variabel tunggal <code>anggaranRencana</code> &amp; <code>realisasi</code></td><td>Data komponen tertimpa tiap iterasi</td><td>Daftar komponen tidak bisa dilihat ulang</td><td>Disimpan dalam <code>KomponenAnggaran* daftarData[50]</code></td></tr>
+              <tr><td>Perulangan <code>do...while</code> linear</td><td>Hanya bisa input satu per satu</td><td>Tidak ada menu navigasi fitur</td><td>Menu berulang 8 pilihan</td></tr>
+              <tr><td>Tidak ada pencarian &amp; ubah data</td><td>Salah input tidak bisa diperbaiki</td><td>Harus mengulang program dari awal</td><td>Fitur <code>cariData()</code> &amp; <code>ubahData()</code> + hitung ulang otomatis</td></tr>
+              <tr><td>Rekap variabel akumulator di <code>main()</code></td><td>Tidak bisa dihitung ulang saat data berubah</td><td>Sulit dirawat dan tidak sinkron</td><td><code>tampilkanRekapitulasi()</code> membaca ulang array</td></tr>
+              <tr><td>Satu batas toleransi 10%</td><td>Biaya tetap &amp; variabel disamakan</td><td>Pembengkakan biaya tetap kurang ketat</td><td><code>KomponenTetap</code> (5%) &amp; <code>KomponenVariabel</code> (10%)</td></tr>
+              <tr><td>Tidak ada kode unik</td><td>Komponen tanpa identitas</td><td>Data ganda tidak terdeteksi</td><td>Kode unik dicek lewat <code>cariIndex()</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ANALISIS KEBUTUHAN -->
+  <section id="kebutuhan" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-clipboard-check text-info"></i> 2. Analisis Kebutuhan UAS</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="custom-card h-100">
+            <h5 class="fw-bold mb-3">Fitur Dipertahankan &amp; Fitur Baru</h5>
+            <ul class="small mb-0">
+              <li><strong>Fitur Lama (UTS):</strong> Validasi rencana &gt; 0, realisasi &ge; 0, hitung selisih &amp; persen penyimpangan, status (<em>Hemat</em>, <em>Tepat</em>, <em>Melebihi Anggaran</em>), serta laporan rekapitulasi.</li>
+              <li class="mt-2"><strong>Fitur Baru (UAS):</strong>
+                <ul>
+                  <li>Penyimpanan hingga <strong>50 object</strong> dalam array of objects (demonstrasi minimal 10 object).</li>
+                  <li>Validasi <strong>kode unik</strong>, array kosong, data tidak ditemukan, dan kapasitas penuh.</li>
+                  <li>Dua jenis komponen dengan toleransi berbeda: <strong>Tetap (5%)</strong> dan <strong>Variabel (10%)</strong>.</li>
+                  <li>Pencarian linear, ubah realisasi, hitung ulang seluruh data, dan rekapitulasi lengkap (rata-rata, tertinggi/terendah, penyimpangan terbesar).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="custom-card h-100">
+            <h5 class="fw-bold mb-3">Struktur Menu &amp; Batasan Teknis</h5>
+            <ol class="small">
+              <li>Tambahkan Komponen (<code>tambahData()</code>)</li>
+              <li>Tampilkan Seluruh Komponen (<code>tampilkanSemua()</code>)</li>
+              <li>Cari Komponen (<code>cariData()</code>)</li>
+              <li>Ubah Realisasi (<code>ubahData()</code>)</li>
+              <li>Hitung Ulang Seluruh Komponen (<code>hitungUlangSemua()</code>)</li>
+              <li>Tampilkan Rekapitulasi (<code>tampilkanRekapitulasi()</code>)</li>
+              <li>Informasi Aplikasi (<code>informasiAplikasi()</code>)</li>
+              <li>Keluar</li>
+            </ol>
+            <div class="alert alert-info small mb-0">
+              <strong>Batasan:</strong> Console C++ murni tanpa database/GUI/library eksternal; data berada di memori selama program berjalan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CLASS DIAGRAM -->
+  <section id="diagram" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-diagram-3 text-success"></i> 3. Class Diagram</h2>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <div class="custom-card text-center">
+            <img src="UAS/Class_diagram/class_diagram.png" alt="Class Diagram UAS Studi Kasus 09" class="img-fluid rounded">
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="custom-card">
+            <h5 class="fw-bold mb-3">Penjelasan Relasi Class</h5>
+            <ul class="small mb-0">
+              <li class="mb-2"><strong><code>KomponenAnggaran</code> (Abstract Parent):</strong> Menyimpan 8 atribut <code>private</code> dan logika umum <code>hitung()</code>, <code>setRealisasi()</code>, <code>tampilBaris()</code>, <code>tampilDetail()</code>, serta 3 method <em>pure virtual</em>: <code>getToleransi()</code>, <code>getJenis()</code>, dan <code>infoKhusus()</code>.</li>
+              <li class="mb-2"><strong><code>KomponenTetap</code> &amp; <code>KomponenVariabel</code> (Child):</strong> Mewarisi seluruh atribut/method parent dengan override toleransi masing-masing <strong>5%</strong> dan <strong>10%</strong>.</li>
+              <li><strong><code>AnggaranManager</code> (Pengelola):</strong> Mengagregasi <code>0..50</code> pointer object <code>KomponenAnggaran*</code> dalam <code>daftarData[50]</code> dan mengatur seluruh operasi menu.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. IMPLEMENTASI ARRAY -->
+  <section id="array" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-grid-3x3-gap text-warning"></i> 4. Implementasi Array of Objects</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="custom-card h-100">
+            <h5 class="fw-bold mb-3">Struktur &amp; Operasi Utama</h5>
+            <pre><code class="language-cpp">const int KAPASITAS_MAKS = 50;
+
+class AnggaranManager {
+private:
+    KomponenAnggaran* daftarData[KAPASITAS_MAKS];
+    int jumlahData;
+
+    int cariIndex(const string&amp; kode) const {
+        for (int i = 0; i &lt; jumlahData; i++) {
+            if (daftarData[i]-&gt;getKode() == kode) return i;
+        }
+        return -1;
+    }</code></pre>
+            <p class="small text-muted mb-0">Menggunakan array statis pointer parent class agar object <code>KomponenTetap</code> dan <code>KomponenVariabel</code> tersimpan seragam dalam satu struktur tanpa array paralel.</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="custom-card h-100">
+            <h5 class="fw-bold mb-3">Penanganan Kondisi &amp; Kompleksitas</h5>
+            <ul class="small mb-0">
+              <li class="mb-2"><strong>Tambah (<code>tambahData</code>):</strong> Menolak jika <code>jumlahData &gt;= 50</code> atau <code>cariIndex(kode) != -1</code> (duplikat).</li>
+              <li class="mb-2"><strong>Telusur (<code>tampilkanSemua</code>):</strong> Iterasi <code>0..jumlahData-1</code> memanggil <code>daftarData[i]-&gt;tampilBaris(i+1)</code>.</li>
+              <li class="mb-2"><strong>Cari (<code>cariData</code>):</strong> Pencarian linear berdasarkan kode unik.</li>
+              <li class="mb-2"><strong>Ubah (<code>ubahData</code>):</strong> Memanggil <code>setRealisasi()</code> yang otomatis mengeksekusi <code>hitung()</code>.</li>
+              <li><strong>Array Kosong:</strong> Seluruh menu tampilan, pencarian, ubah, dan rekap memeriksa <code>jumlahData == 0</code> sebelum memproses data.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. IMPLEMENTASI OOP -->
+  <section id="oop" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-boxes text-primary"></i> 5. Implementasi Object-Oriented Programming</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="custom-card h-100">
+            <h6 class="fw-bold text-primary">Encapsulation</h6>
+            <p class="small mb-0">Seluruh atribut di <code>KomponenAnggaran</code> dan array di <code>AnggaranManager</code> bertipe <code>private</code>. Pembacaan memakai getter, dan perubahan realisasi hanya lewat <code>setRealisasi()</code> yang menolak angka negatif.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card h-100">
+            <h6 class="fw-bold text-success">Inheritance &amp; Polymorphism</h6>
+            <p class="small mb-0"><code>KomponenTetap</code> (toleransi 5%) dan <code>KomponenVariabel</code> (toleransi 10%) mewarisi <code>hitung()</code>. Kelebihan 7,5% otomatis menghasilkan <em>Peringatan</em> pada Tetap, namun <em>Perlu Evaluasi</em> pada Variabel.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card h-100">
+            <h6 class="fw-bold text-info">Constructor &amp; Destructor</h6>
+            <p class="small mb-0">Constructor child class memanggil constructor parent lalu <code>hitung()</code>. Destructor <code>~AnggaranManager()</code> membebaskan setiap object <code>delete daftarData[i]</code> saat keluar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FITUR APLIKASI + SIMULATOR INTERAKTIF -->
+  <section id="fitur" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-window-desktop text-info"></i> 6. Fitur Aplikasi &amp; Simulator Interaktif v2.0</h2>
+      <p class="text-muted mb-4">Coba langsung perilaku <code>AnggaranManager</code> dengan 10 data contoh (5 Tetap &amp; 5 Variabel) atau uji tampilan tangkapan layar ke-8 menu konsol di bawah ini.</p>
+
+      <!-- Interactive Simulator v2.0 -->
+      <div class="custom-card mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <h5 class="fw-bold mb-0"><i class="bi bi-cpu-fill text-primary me-1"></i> Simulator Web UAS v2.0 <span class="badge bg-primary" id="simCountBadge">10/50</span></h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary" onclick="simLoadSample()">Muat 10 Data Contoh</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="simClearAll()">Kosongkan Array</button>
+          </div>
+        </div>
+
+        <div id="simMsg" class="alert d-none small py-2"></div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-2"><input id="inKode" class="form-control form-control-sm" placeholder="Kode (T06)"></div>
+          <div class="col-md-3"><input id="inNama" class="form-control form-control-sm" placeholder="Nama Komponen"></div>
+          <div class="col-md-2">
+            <select id="inJenis" class="form-select form-select-sm">
+              <option value="Tetap">Tetap (5%)</option>
+              <option value="Variabel">Variabel (10%)</option>
+            </select>
+          </div>
+          <div class="col-md-2"><input id="inRencana" type="number" class="form-control form-control-sm" placeholder="Rencana"></div>
+          <div class="col-md-2"><input id="inRealisasi" type="number" class="form-control form-control-sm" placeholder="Realisasi"></div>
+          <div class="col-md-1 d-grid"><button class="btn btn-sm btn-primary fw-bold" onclick="simAdd()">Tambah</button></div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <div class="input-group input-group-sm">
+              <input id="inCariKode" class="form-control" placeholder="Cari kode (misal T03)">
+              <button class="btn btn-outline-info" onclick="simSearch()">Cari Linear</button>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="input-group input-group-sm">
+              <input id="inUbahKode" class="form-control" placeholder="Kode diubah">
+              <input id="inUbahReal" type="number" class="form-control" placeholder="Realisasi baru">
+              <button class="btn btn-outline-warning" onclick="simUpdate()">Ubah &amp; Hitung Ulang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle small">
+            <thead>
+              <tr><th>No</th><th>Kode</th><th>Nama</th><th>Jenis</th><th class="text-end">Rencana</th><th class="text-end">Realisasi</th><th class="text-end">Selisih</th><th class="text-end">Simp.(%)</th><th>Status</th><th>Keterangan</th></tr>
+            </thead>
+            <tbody id="simTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="row g-2 small bg-body-tertiary p-3 rounded mt-2" id="simRekapBox"></div>
+      </div>
+
+      <!-- Screenshots grid for 8 menus -->
+      <h5 class="fw-bold mb-3">Tangkapan Layar Terminal Setiap Menu (1–8)</h5>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="custom-card"><div class="fw-bold small mb-2">Menu 1: Tambahkan Komponen</div><img src="UAS/Fitur_Aplikasi/gambar/menu1_tambah.png" class="shot-img" alt="Menu 1"></div></div>
+        <div class="col-md-6"><div class="custom-card"><div class="fw-bold small mb-2">Menu 2: Tampilkan Seluruh Komponen</div><img src="UAS/Fitur_Aplikasi/gambar/menu2_tampil.png" class="shot-img" alt="Menu 2"></div></div>
+        <div class="col-md-6"><div class="custom-card"><div class="fw-bold small mb-2">Menu 3: Cari Komponen</div><img src="UAS/Fitur_Aplikasi/gambar/menu3_cari.png" class="shot-img" alt="Menu 3"></div></div>
+        <div class="col-md-6"><div class="custom-card"><div class="fw-bold small mb-2">Menu 4: Ubah Realisasi</div><img src="UAS/Fitur_Aplikasi/gambar/menu4_ubah.png" class="shot-img" alt="Menu 4"></div></div>
+        <div class="col-md-6"><div class="custom-card"><div class="fw-bold small mb-2">Menu 5: Hitung Ulang Seluruh Komponen</div><img src="UAS/Fitur_Aplikasi/gambar/menu5_hitung_ulang.png" class="shot-img" alt="Menu 5"></div></div>
+        <div class="col-md-6"><div class="custom-card"><div class="fw-bold small mb-2">Menu 6: Tampilkan Rekapitulasi</div><img src="UAS/Fitur_Aplikasi/gambar/menu6_rekap.png" class="shot-img" alt="Menu 6"></div></div>
+        <div class="col-md-6"><div class="custom-card"><div class="fw-bold small mb-2">Menu 7: Informasi Aplikasi</div><img src="UAS/Fitur_Aplikasi/gambar/menu7_info.png" class="shot-img" alt="Menu 7"></div></div>
+        <div class="col-md-6"><div class="custom-card"><div class="fw-bold small mb-2">Menu 8: Keluar</div><img src="UAS/Fitur_Aplikasi/gambar/menu8_keluar.png" class="shot-img" alt="Menu 8"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PENGUJIAN -->
+  <section id="pengujian" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-check2-circle text-success"></i> 7. Pengujian (15 Skenario Wajib)</h2>
+      <div class="custom-card mb-4">
+        <div class="table-responsive">
+          <table class="table table-sm table-hover small align-middle">
+            <thead class="table-light">
+              <tr><th>No</th><th>Skenario</th><th>Masukan Uji</th><th>Hasil Diharapkan &amp; Aktual</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Tambah data normal</td><td><code>V10</code>, Konsumsi Panitia, Variabel, 1jt, 1,075jt</td><td>Tersimpan di array, status <em>Melebihi Anggaran</em>, <em>Perlu Evaluasi</em></td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>2</td><td>Kode duplikat</td><td>Input ulang kode <code>T10</code></td><td>Ditolak dengan pesan kode sudah digunakan</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>3</td><td>Array penuh</td><td>50 data terisi, coba tambah ke-51</td><td>Ditolak dengan pesan kapasitas penuh (maks 50)</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>4</td><td>Array kosong</td><td>Mulai kosong (<code>t</code>), jalankan menu 2–6</td><td>Seluruh menu menampilkan info array kosong tanpa crash</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>5</td><td>Tampilkan array berisi data</td><td>10 data contoh, menu <code>2</code></td><td>Tabel 10 komponen &amp; ringkasan 5 Tetap / 5 Variabel tampil rapi</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>6</td><td>Cari data tersedia</td><td>Menu <code>3</code>, kode <code>T03</code></td><td>Ditemukan di indeks ke-2 beserta detail lengkap</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>7</td><td>Cari data tidak tersedia</td><td>Menu <code>3</code>, kode <code>X99</code></td><td>Pesan tidak ditemukan, kembali ke menu</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>8</td><td>Ubah data tersedia</td><td>Menu <code>4</code>, <code>T03</code> &rarr; <code>1900000</code></td><td>Realisasi berubah, status otomatis menjadi <em>Hemat</em></td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>9</td><td>Ubah data tidak tersedia</td><td>Menu <code>4</code>, kode <code>Z99</code></td><td>Pesan tidak ditemukan, kembali ke menu</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>10</td><td>Input negatif</td><td>Rencana <code>-500</code>, realisasi <code>-100</code>, ubah <code>-200</code></td><td>Semua nilai negatif ditolak dengan pesan peringatan</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>11</td><td>Pilihan menu tidak valid</td><td>Menu <code>0</code>, <code>9</code>, <code>abc</code></td><td>Ditolak tanpa menghentikan program</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>12</td><td>Child class 1 (<code>KomponenTetap</code>)</td><td><code>T10</code>, +7.50% (toleransi 5%)</td><td>Keterangan <em>Peringatan</em></td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>13</td><td>Child class 2 (<code>KomponenVariabel</code>)</td><td><code>V10</code>, +7.50% (toleransi 10%)</td><td>Keterangan <em>Perlu Evaluasi</em></td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>14</td><td>Rekapitulasi beberapa object</td><td>Menu <code>6</code> pada 10 data setelah ubah <code>T03</code></td><td>Total Rencana Rp20,25jt, Realisasi Rp19,94jt, Penyerapan 98.47%, Kondisi <em>Hemat</em></td><td><span class="badge bg-success">Berhasil</span></td></tr>
+              <tr><td>15</td><td>Keluar dari aplikasi</td><td>Menu <code>8</code></td><td>Loop berhenti bersih, exit code 0</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="custom-card">
+        <h6 class="fw-bold mb-2">Perbaikan Bug Selama Pengujian</h6>
+        <ul class="small mb-0">
+          <li><strong>Presisi <code>cout</code> pada <code>bacaAngka()</code>:</strong> Memulihkan <code>cout.precision(precLama)</code> setelah mencetak pesan error agar tampilan Rupiah tetap 2 desimal.</li>
+          <li><strong>Validasi angka parsial:</strong> Menggunakan <code>getline</code> + <code>istringstream</code> dengan cek sisa token agar input seperti <code>12abc</code> ditolak.</li>
+          <li><strong>Destructor:</strong> Menambahkan <code>~AnggaranManager()</code> untuk membebaskan alokasi <code>new</code> pointer array.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. KONTRIBUSI -->
+  <section id="kontribusi" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-git text-danger"></i> 8. Kontribusi, Branch &amp; Merge</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="custom-card h-100">
+            <h5 class="fw-bold">Nadin Arifa Salsabila (322610009)</h5>
+            <div class="badge bg-primary mb-2">Branch: dev-nadin &rarr; Merge #1 ke main</div>
+            <p class="small mb-0">Mengerjakan evaluasi UTS, analisis kebutuhan, class diagram, parent class <code>KomponenAnggaran</code>, child class <code>KomponenTetap</code> &amp; <code>KomponenVariabel</code>, method <code>hitung()</code>, validasi setter, serta dokumentasi OOP dan perbandingan UTS–UAS dalam 10 commit bertahap.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="custom-card h-100">
+            <h5 class="fw-bold">Bryant Anthony Kores Obhetan (322610003)</h5>
+            <div class="badge bg-success mb-2">Branch: dev-bryant &rarr; Merge #2 ke main</div>
+            <p class="small mb-0">Mengerjakan class pengelola <code>AnggaranManager</code>, array of objects <code>daftarData[50]</code>, menu 1–8, pencarian linear, ubah realisasi &amp; hitung ulang, rekapitulasi lengkap, pengujian 15 skenario, dokumentasi array/fitur/AI/kontribusi, GitHub Pages UAS, dan Laporan Akhir PDF.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PENGGUNAAN AI -->
+  <section id="ai" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-robot text-secondary"></i> 9. Penggunaan AI</h2>
+      <div class="custom-card small">
+        <p><strong>Alat:</strong> Google Gemini / Antigravity AI Assistant &bull; <strong>Tujuan:</strong> Memvalidasi manajemen pointer array of objects, pola aman pembacaan input konsol berbasis <code>istringstream</code>, serta penataan dokumentasi dan skrip pengujian 15 skenario.</p>
+        <p><strong>Perubahan Mahasiswa &amp; Verifikasi:</strong> Mahasiswa meninjau dan memodifikasi kode hasil konsultasi agar tetap murni memakai array statis berukuran 50 tanpa <code>std::vector</code>, memperbaiki bug presisi <code>cout</code> di <code>bacaAngka()</code>, menambahkan opsi muat 10 data contoh/kosong saat startup, serta mengompilasi (<code>g++ -Wall -Wextra -std=c++17</code>) dan menguji langsung seluruh 15 skenario.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. RELEASE -->
+  <section id="release" class="content-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-tags-fill text-warning"></i> 10. Release &amp; Tautan Proyek</h2>
+      <div class="row g-3">
+        <div class="col-md-3"><a href="https://github.com/nadinarifa/uts_alpro/releases/tag/v1.0-UTS" target="_blank" class="custom-card d-block text-decoration-none"><div class="fw-bold">Release v1.0-UTS</div><div class="small text-muted">Versi final prosedural UTS</div></a></div>
+        <div class="col-md-3"><a href="https://github.com/nadinarifa/uts_alpro/releases/tag/v2.0-UAS" target="_blank" class="custom-card d-block text-decoration-none"><div class="fw-bold">Release v2.0-UAS</div><div class="small text-muted">Versi final Array &amp; OOP</div></a></div>
+        <div class="col-md-3"><a href="UAS/Source-Code/anggaran_uas.cpp" class="custom-card d-block text-decoration-none"><div class="fw-bold">Source Code Final</div><div class="small text-muted">UAS/Source-Code/anggaran_uas.cpp</div></a></div>
+        <div class="col-md-3"><a href="UAS/Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf" class="custom-card d-block text-decoration-none"><div class="fw-bold">Laporan Akhir PDF</div><div class="small text-muted">Laporan 10–15 halaman</div></a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 text-center small text-muted">
+    Kelompok 09 &bull; SSI1144 Algoritma dan Pengantar Pemrograman &bull; Universitas Ma Chung
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+  <script>
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-bs-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-bs-theme', next);
+      themeIcon.className = next === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
+    });
+
+    const MAX_CAP = 50;
+    let dataArr = [];
+    const SAMPLE = [
+      { kode: 'T01', nama: 'Sewa Gedung Aula', jenis: 'Tetap', rencana: 5000000, realisasi: 5000000 },
+      { kode: 'T02', nama: 'Honorarium Pembicara', jenis: 'Tetap', rencana: 3000000, realisasi: 2800000 },
+      { kode: 'T03', nama: 'Sewa Sound System', jenis: 'Tetap', rencana: 2000000, realisasi: 2150000 },
+      { kode: 'T04', nama: 'Sewa Proyektor', jenis: 'Tetap', rencana: 1000000, realisasi: 1040000 },
+      { kode: 'T05', nama: 'Biaya Perizinan', jenis: 'Tetap', rencana: 750000, realisasi: 750000 },
+      { kode: 'V01', nama: 'Konsumsi Peserta', jenis: 'Variabel', rencana: 4000000, realisasi: 4300000 },
+      { kode: 'V02', nama: 'Dekorasi Panggung', jenis: 'Variabel', rencana: 1500000, realisasi: 1250000 },
+      { kode: 'V03', nama: 'Publikasi & Spanduk', jenis: 'Variabel', rencana: 800000, realisasi: 950000 },
+      { kode: 'V04', nama: 'Perlengkapan & ATK', jenis: 'Variabel', rencana: 1200000, realisasi: 1050000 },
+      { kode: 'V05', nama: 'Dokumentasi & Media', jenis: 'Variabel', rencana: 1000000, realisasi: 900000 }
+    ];
+
+    function hitungItem(it) {
+      const selisih = it.realisasi - it.rencana;
+      const persen = (selisih / it.rencana) * 100;
+      const tol = it.jenis === 'Tetap' ? 5 : 10;
+      let status = 'Tepat', ket = '-';
+      if (it.realisasi < it.rencana) status = 'Hemat';
+      else if (it.realisasi > it.rencana) {
+        status = 'Melebihi Anggaran';
+        ket = (selisih * 100 <= it.rencana * tol) ? 'Perlu Evaluasi' : 'Peringatan';
+      }
+      return { ...it, selisih, persen, status, ket };
+    }
+
+    function showMsg(txt, cls) {
+      const el = document.getElementById('simMsg');
+      el.className = `alert alert-${cls} small py-2`;
+      el.textContent = txt;
+    }
+
+    function rp(n) { return 'Rp' + n.toLocaleString('id-ID', { minimumFractionDigits: 2 }); }
+
+    function renderSim(highlightKode = null) {
+      document.getElementById('simCountBadge').textContent = `${dataArr.length}/${MAX_CAP}`;
+      const tbody = document.getElementById('simTableBody');
+      if (dataArr.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" class="text-center text-muted py-3">Array masih kosong (0/50).</td></tr>';
+        document.getElementById('simRekapBox').innerHTML = '<div class="col-12 text-muted">Belum ada data untuk direkapitulasi.</div>';
+        return;
+      }
+      tbody.innerHTML = dataArr.map((raw, idx) => {
+        const it = hitungItem(raw);
+        const hl = highlightKode && it.kode === highlightKode ? 'table-info' : '';
+        return `<tr class="${hl}"><td>${idx+1}</td><td><code>${it.kode}</code></td><td>${it.nama}</td><td>${it.jenis}</td>
+          <td class="text-end">${rp(it.rencana)}</td><td class="text-end">${rp(it.realisasi)}</td>
+          <td class="text-end">${rp(it.selisih)}</td><td class="text-end">${it.persen.toFixed(2)}%</td>
+          <td>${it.status}</td><td>${it.ket}</td></tr>`;
+      }).join('');
+
+      let totR = 0, totReal = 0, totHemat = 0, totLebih = 0, nH = 0, nT = 0, nM = 0, maxD = 0, maxKode = '-';
+      dataArr.forEach(raw => {
+        const it = hitungItem(raw);
+        totR += it.rencana; totReal += it.realisasi;
+        if (it.realisasi < it.rencana) { nH++; totHemat += (it.rencana - it.realisasi); }
+        else if (it.realisasi === it.rencana) nT++;
+        else { nM++; totLebih += it.selisih; if (it.selisih > maxD) { maxD = it.selisih; maxKode = `${it.kode} (${it.nama})`; } }
+      });
+      const serap = totR > 0 ? (totReal / totR) * 100 : 0;
+      const kondisi = totReal < totR ? 'Hemat' : (totReal === totR ? 'Sesuai Anggaran' : 'Melebihi Anggaran');
+      document.getElementById('simRekapBox').innerHTML = `
+        <div class="col-md-3"><strong>Total Rencana:</strong> ${rp(totR)}</div>
+        <div class="col-md-3"><strong>Total Realisasi:</strong> ${rp(totReal)}</div>
+        <div class="col-md-3"><strong>Penyerapan:</strong> ${serap.toFixed(2)}%</div>
+        <div class="col-md-3"><strong>Kondisi Akhir:</strong> <span class="badge bg-dark">${kondisi}</span></div>
+        <div class="col-md-4"><strong>Statistik:</strong> Hemat ${nH} | Tepat ${nT} | Melebihi ${nM}</div>
+        <div class="col-md-4"><strong>Hemat / Lebih:</strong> ${rp(totHemat)} / ${rp(totLebih)}</div>
+        <div class="col-md-4"><strong>Penyimpangan Terbesar:</strong> ${maxD > 0 ? maxKode + ' (+' + rp(maxD) + ')' : '-'}</div>`;
+    }
+
+    function simLoadSample() { dataArr = SAMPLE.map(x => ({ ...x })); showMsg('10 data contoh berhasil dimuat.', 'success'); renderSim(); }
+    function simClearAll() { dataArr = []; showMsg('Array dikosongkan (0/50).', 'secondary'); renderSim(); }
+    function simAdd() {
+      if (dataArr.length >= MAX_CAP) return showMsg('Gagal: Kapasitas array penuh (50/50).', 'danger');
+      const kode = document.getElementById('inKode').value.trim();
+      const nama = document.getElementById('inNama').value.trim();
+      const jenis = document.getElementById('inJenis').value;
+      const rencana = parseFloat(document.getElementById('inRencana').value);
+      const realisasi = parseFloat(document.getElementById('inRealisasi').value);
+      if (!kode || !nama || isNaN(rencana) || rencana <= 0 || isNaN(realisasi) || realisasi < 0) {
+        return showMsg('Input tidak valid (kode/nama wajib isi, rencana > 0, realisasi >= 0).', 'warning');
+      }
+      if (dataArr.some(x => x.kode === kode)) return showMsg(`Gagal: Kode '${kode}' sudah digunakan.`, 'danger');
+      dataArr.push({ kode, nama, jenis, rencana, realisasi });
+      showMsg(`Berhasil menambah komponen '${kode}'.`, 'success');
+      renderSim(kode);
+    }
+    function simSearch() {
+      const k = document.getElementById('inCariKode').value.trim();
+      const idx = dataArr.findIndex(x => x.kode === k);
+      if (idx === -1) return showMsg(`Komponen dengan kode '${k}' tidak ditemukan.`, 'warning');
+      showMsg(`Ditemukan '${k}' pada indeks array ke-${idx}.`, 'info');
+      renderSim(k);
+    }
+    function simUpdate() {
+      const k = document.getElementById('inUbahKode').value.trim();
+      const r = parseFloat(document.getElementById('inUbahReal').value);
+      const idx = dataArr.findIndex(x => x.kode === k);
+      if (idx === -1) return showMsg(`Komponen '${k}' tidak ditemukan.`, 'warning');
+      if (isNaN(r) || r < 0) return showMsg('Realisasi baru tidak boleh negatif.', 'warning');
+      dataArr[idx].realisasi = r;
+      showMsg(`Realisasi '${k}' diperbarui dan dihitung ulang.`, 'success');
+      renderSim(k);
+    }
+    simLoadSample();
+  </script>
+</body>
+</html>
