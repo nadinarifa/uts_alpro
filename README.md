@@ -16,7 +16,23 @@
 | No. | Nama Mahasiswa | NIM | Tanggung Jawab Utama |
 |:---:|---|:---:|---|
 | 1 | **Nadin Arifa Salsabila** | 322610009 | **Modul A** (Proses Utama Evaluasi Komponen) |
-| 2 | **Bryant Anthony Kores Obhetan** | 322610003 | **Modul B** (Proses Rekapitulasi & Kondisi Akhir) |
+| 2 | **Bryant Anthony Kores Obhetan** | 322610003 | **Modul B** (UTS) & **AnggaranManager / Array / Menu / Pengujian Integrasi** (UAS) |
+
+---
+
+## 🚀 Pengembangan Ujian Akhir Semester (UAS Versi 2.0)
+
+Proyek UTS telah dikembangkan menjadi **Sistem Manajemen Anggaran Kegiatan Versi 2.0** berbasis **Array of Objects** dan **Object-Oriented Programming (OOP)** di folder [`UAS/`](UAS/README.md):
+- **Hierarki Class:** `KomponenAnggaran` (parent abstract) $\rightarrow$ `KomponenTetap` (toleransi 5%) & `KomponenVariabel` (toleransi 10%).
+- **Class Pengelola:** `AnggaranManager` mengelola `KomponenAnggaran* daftarData[50]` dengan fitur tambah data (validasi kode unik & kapasitas), tampil seluruh data, pencarian linear, ubah realisasi & hitung ulang otomatis, rekapitulasi lengkap, dan menu berulang 1–8.
+- **Dokumentasi & Laporan:** Lihat [`UAS/README.md`](UAS/README.md), halaman GitHub Pages [`uas.html`](uas.html), dan [`UAS/Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf`](UAS/Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf).
+
+### Cara Menjalankan Program UAS Versi 2.0:
+```bash
+cd UAS/Source-Code
+g++ -Wall -Wextra -std=c++17 anggaran_uas.cpp -o anggaran_uas
+./anggaran_uas
+```
 
 ---
 
