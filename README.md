@@ -25,7 +25,7 @@
 Proyek UTS telah dikembangkan menjadi **Sistem Manajemen Anggaran Kegiatan Versi 2.0** berbasis **Array of Objects** dan **Object-Oriented Programming (OOP)** di folder [`UAS/`](UAS/README.md):
 - **Hierarki Class:** `KomponenAnggaran` (parent abstract) $\rightarrow$ `KomponenTetap` (toleransi 5%) & `KomponenVariabel` (toleransi 10%).
 - **Class Pengelola:** `AnggaranManager` mengelola `KomponenAnggaran* daftarData[50]` dengan fitur tambah data (validasi kode unik & kapasitas), tampil seluruh data, pencarian linear, ubah realisasi & hitung ulang otomatis, rekapitulasi lengkap, dan menu berulang 1–8.
-- **Dokumentasi & Laporan:** Lihat [`UAS/README.md`](UAS/README.md), halaman GitHub Pages [`uas.html`](uas.html), dan [`UAS/Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf`](UAS/Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf).
+- **Dokumentasi & Laporan:** Lihat [`UAS/README.md`](UAS/README.md), halaman utama GitHub Pages [`index.html`](index.html) (arsip UTS di [`uts.html`](uts.html)), dan [`UAS/Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf`](UAS/Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf).
 
 ### Cara Menjalankan Program UAS Versi 2.0:
 ```bash

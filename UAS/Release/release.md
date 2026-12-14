@@ -7,7 +7,7 @@
 | **Versi UTS** | `v1.0-UTS` | Versi final proyek UTS prosedural (Modul A, Modul B, dan Integrasi) | [Release v1.0-UTS](https://github.com/nadinarifa/uts_alpro/releases/tag/v1.0-UTS) |
 | **Versi UAS** | `v2.0-UAS` | Versi final proyek UAS berbasis Array of Objects & OOP (`AnggaranManager` + hierarki `KomponenAnggaran`) | [Release v2.0-UAS](https://github.com/nadinarifa/uts_alpro/releases/tag/v2.0-UAS) |
 | **Repository** | `main` | Kode sumber lengkap UTS & UAS | [nadinarifa/uts_alpro](https://github.com/nadinarifa/uts_alpro) |
-| **GitHub Pages** | `gh-pages` / `main` | Dokumentasi Web Terintegrasi UTS & UAS | [GitHub Pages Kelompok 09](https://nadinarifa.github.io/uts_alpro/) |
+| **GitHub Pages** | `gh-pages` / `main` | Dokumentasi Web Terintegrasi UAS v2.0 (`index.html`) & Arsip UTS (`uts.html`) | [GitHub Pages Kelompok 09](https://nadinarifa.github.io/uts_alpro/) |
 | **Laporan Akhir** | PDF | Laporan Akhir UAS Studi Kasus 09 (10–15 halaman) | [Laporan_Akhir_Kelompok_09_UAS.pdf](../Laporan/Laporan_Akhir_Kelompok_09_UAS.pdf) |
 
 ---
