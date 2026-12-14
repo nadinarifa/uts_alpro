@@ -436,13 +436,145 @@ public:
              << " komponen anggaran telah dihitung ulang." << endl;
         tampilkanSemua();
     }
+
+    void tampilkanRekapitulasi() const {
+        cout << endl << "======================================================================" << endl;
+        cout << "                 LAPORAN REKAPITULASI ANGGARAN KEGIATAN               " << endl;
+        cout << "======================================================================" << endl;
+
+        if (jumlahData == 0) {
+            cout << "[INFO] Array masih kosong. Belum ada data untuk direkapitulasi." << endl;
+            cout << "======================================================================" << endl;
+            return;
+        }
+
+        double totalRencana = 0.0;
+        double totalRealisasi = 0.0;
+        double totalPenghematan = 0.0;
+        double totalKelebihan = 0.0;
+
+        int jumlahTetap = 0;
+        int jumlahVariabel = 0;
+        int jumlahHemat = 0;
+        int jumlahTepat = 0;
+        int jumlahMelebihi = 0;
+        int jumlahPerluEvaluasi = 0;
+        int jumlahPeringatan = 0;
+
+        double penyimpanganTerbesar = 0.0;
+        string kodeTerbesar = "-";
+        string komponenTerbesar = "-";
+
+        double realisasiTertinggi = daftarData[0]->getRealisasi();
+        string kodeRealTertinggi = daftarData[0]->getKode();
+        string namaRealTertinggi = daftarData[0]->getNama();
+
+        double realisasiTerendah = daftarData[0]->getRealisasi();
+        string kodeRealTerendah = daftarData[0]->getKode();
+        string namaRealTerendah = daftarData[0]->getNama();
+
+        for (int i = 0; i < jumlahData; i++) {
+            KomponenAnggaran* item = daftarData[i];
+            double rencana = item->getAnggaranRencana();
+            double real = item->getRealisasi();
+            double selisih = item->getSelisih();
+
+            totalRencana += rencana;
+            totalRealisasi += real;
+
+            if (item->getJenis() == "Tetap") {
+                jumlahTetap++;
+            } else {
+                jumlahVariabel++;
+            }
+
+            if (real > realisasiTertinggi) {
+                realisasiTertinggi = real;
+                kodeRealTertinggi = item->getKode();
+                namaRealTertinggi = item->getNama();
+            }
+            if (real < realisasiTerendah) {
+                realisasiTerendah = real;
+                kodeRealTerendah = item->getKode();
+                namaRealTerendah = item->getNama();
+            }
+
+            if (real < rencana) {
+                jumlahHemat++;
+                totalPenghematan += (rencana - real);
+            } else if (real == rencana) {
+                jumlahTepat++;
+            } else {
+                jumlahMelebihi++;
+                totalKelebihan += selisih;
+                if (item->getKeterangan() == "Perlu Evaluasi") {
+                    jumlahPerluEvaluasi++;
+                } else {
+                    jumlahPeringatan++;
+                }
+                if (selisih > penyimpanganTerbesar) {
+                    penyimpanganTerbesar = selisih;
+                    kodeTerbesar = item->getKode();
+                    komponenTerbesar = item->getNama();
+                }
+            }
+        }
+
+        double persentasePenyerapan = (totalRencana > 0.0)
+            ? (totalRealisasi / totalRencana) * 100.0
+            : 0.0;
+        double rataRencana = totalRencana / jumlahData;
+        double rataRealisasi = totalRealisasi / jumlahData;
+
+        string kondisiKegiatan;
+        if (totalRealisasi < totalRencana) {
+            kondisiKegiatan = "Hemat";
+        } else if (totalRealisasi == totalRencana) {
+            kondisiKegiatan = "Sesuai Anggaran";
+        } else {
+            kondisiKegiatan = "Melebihi Anggaran";
+        }
+
+        cout << "Total Komponen Terdata         : " << jumlahData << " komponen"
+             << " (Tetap: " << jumlahTetap << ", Variabel: " << jumlahVariabel << ")" << endl;
+        cout << "Total Rencana Anggaran         : Rp" << totalRencana << endl;
+        cout << "Total Realisasi Pengeluaran    : Rp" << totalRealisasi << endl;
+        cout << "Selisih Agregat                : Rp" << (totalRealisasi - totalRencana) << endl;
+        cout << "Total Penghematan              : Rp" << totalPenghematan << endl;
+        cout << "Total Kelebihan Pengeluaran    : Rp" << totalKelebihan << endl;
+        cout << "Persentase Penyerapan          : " << persentasePenyerapan << "%" << endl;
+        cout << "Rata-rata Rencana / Komponen   : Rp" << rataRencana << endl;
+        cout << "Rata-rata Realisasi / Komponen : Rp" << rataRealisasi << endl;
+
+        cout << endl << "--- Statistik Status Komponen ---" << endl;
+        cout << "Komponen Hemat                 : " << jumlahHemat << endl;
+        cout << "Komponen Tepat Sasaran         : " << jumlahTepat << endl;
+        cout << "Komponen Melebihi Anggaran     : " << jumlahMelebihi
+             << " (Perlu Evaluasi: " << jumlahPerluEvaluasi
+             << ", Peringatan: " << jumlahPeringatan << ")" << endl;
+
+        cout << endl << "--- Nilai Ekstrem & Kondisi Akhir ---" << endl;
+        cout << "Realisasi Tertinggi            : [" << kodeRealTertinggi << "] "
+             << namaRealTertinggi << " (Rp" << realisasiTertinggi << ")" << endl;
+        cout << "Realisasi Terendah             : [" << kodeRealTerendah << "] "
+             << namaRealTerendah << " (Rp" << realisasiTerendah << ")" << endl;
+        cout << "Penyimpangan Lebih Terbesar    : ";
+        if (penyimpanganTerbesar > 0.0) {
+            cout << "[" << kodeTerbesar << "] " << komponenTerbesar
+                 << " (+Rp" << penyimpanganTerbesar << ")" << endl;
+        } else {
+            cout << "- (Tidak ada komponen melebihi anggaran)" << endl;
+        }
+        cout << "KONDISI KEGIATAN KESELURUHAN   : " << kondisiKegiatan << endl;
+        cout << "======================================================================" << endl;
+    }
 };
 
 int main() {
     cout << fixed << setprecision(2);
     AnggaranManager manager;
+    manager.tampilkanRekapitulasi();
     manager.muatDataContoh();
-    manager.ubahData();
-    manager.hitungUlangSemua();
+    manager.tampilkanRekapitulasi();
     return 0;
 }
