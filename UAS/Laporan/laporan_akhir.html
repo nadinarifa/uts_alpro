@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Akhir Proyek UAS - Kelompok 09 (SSI1144)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 18mm 20mm 18mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .page-break { page-break-after: always; }
+  .cover {
+    text-align: center;
+    padding-top: 18mm;
+  }
+  .cover .kicker {
+    color: #b45309;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-size: 11pt;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .cover h1 {
+    font-size: 22pt;
+    color: #1e3a8a;
+    margin: 8px 0;
+    line-height: 1.25;
+  }
+  .cover .sub {
+    font-size: 12pt;
+    color: #0369a1;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .cover .meta-table {
+    width: 82%;
+    margin: 24px auto;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .cover .meta-table td, .cover .meta-table th {
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    font-size: 10pt;
+  }
+  .cover .meta-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    width: 34%;
+  }
+  .cover .footer-univ {
+    margin-top: 16mm;
+    font-weight: 700;
+    color: #1e3a8a;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+  h2 {
+    color: #1e3a8a;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 4px;
+    margin-top: 0;
+    font-size: 14pt;
+  }
+  h3 {
+    color: #0369a1;
+    font-size: 11.5pt;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 9.2pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  th {
+    background: #1e3a8a;
+    color: #ffffff;
+    text-align: left;
+  }
+  th code {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code, pre {
+    font-family: "Consolas", "Courier New", monospace;
+    background: #f1f5f9;
+    border-radius: 4px;
+  }
+  code { padding: 1px 4px; font-size: 9pt; }
+  pre {
+    padding: 10px 12px;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    border: 1px solid #cbd5e1;
+    white-space: pre-wrap;
+  }
+  .box {
+    background: #eff6ff;
+    border-left: 4px solid #1e3a8a;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 9.8pt;
+  }
+  img.diagram {
+    display: block;
+    max-width: 92%;
+    max-height: 175mm;
+    margin: 10px auto;
+    border: 1px solid #cbd5e1;
+  }
+  img.shot {
+    display: block;
+    width: 100%;
+    margin: 6px 0 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HALAMAN 1: COVER & IDENTITAS -->
+<div class="cover page-break">
+  <div class="kicker">Laporan Akhir Ujian Akhir Semester (UAS)</div>
+  <h1>SISTEM MANAJEMEN ANGGARAN KEGIATAN VERSI 2.0</h1>
+  <div class="sub">Pengembangan Proyek UTS Menjadi Aplikasi Berbasis Array of Objects dan OOP<br>Studi Kasus 09 &bull; SSI1144 Algoritma dan Pengantar Pemrograman</div>
+
+  <table class="meta-table">
+    <tr><th>Mata Kuliah</th><td>Algoritma dan Pengantar Pemrograman (SSI1144)</td></tr>
+    <tr><th>Program Studi / Semester</th><td>Sistem Informasi / Semester 1</td></tr>
+    <tr><th>Kelompok / Studi Kasus</th><td>Kelompok 09 &mdash; Studi Kasus 09: Sistem Manajemen Anggaran Kegiatan Versi 2.0</td></tr>
+    <tr><th>Anggota 1 / NIM</th><td>Nadin Arifa Salsabila (322610009)<br><small>Parent/Child Class, Hitung, Validasi, Class Diagram, OOP</small></td></tr>
+    <tr><th>Anggota 2 / NIM</th><td>Bryant Anthony Kores Obhetan (322610003)<br><small>AnggaranManager, Array of Objects, Menu 1&ndash;8, Pencarian, Ubah, Rekap, Pengujian Integrasi</small></td></tr>
+    <tr><th>Bahasa Pemrograman</th><td>C++ (Console / Terminal Application, g++ C++17)</td></tr>
+    <tr><th>Repository GitHub</th><td>https://github.com/nadinarifa/uts_alpro</td></tr>
+    <tr><th>GitHub Pages</th><td>https://nadinarifa.github.io/uts_alpro/uas.html</td></tr>
+    <tr><th>Release Tag</th><td><code>v1.0-UTS</code> (UTS) &amp; <code>v2.0-UAS</code> (UAS)</td></tr>
+  </table>
+
+  <div class="footer-univ">
+    PROGRAM STUDI SISTEM INFORMASI<br>
+    FAKULTAS TEKNOLOGI DAN DESAIN<br>
+    UNIVERSITAS MA CHUNG<br>
+    2026
+  </div>
+</div>
+
+<!-- HALAMAN 2: BAB 1 LATAR BELAKANG, TUJUAN, STUDI KASUS -->
+<div class="page-break">
+  <h2>BAB 1. LATAR BELAKANG, TUJUAN, DAN STUDI KASUS</h2>
+  <h3>1.1 Latar Belakang</h3>
+  <p>Pada Ujian Tengah Semester (UTS), Kelompok 09 telah membangun aplikasi konsol C++ prosedural untuk mengevaluasi anggaran kegiatan organisasi mahasiswa (<em>Sistem Pemeriksaan Anggaran Kegiatan Mahasiswa</em>). Program UTS terdiri atas Modul A (evaluasi per komponen), Modul B (rekapitulasi menggunakan variabel akumulator tanpa array), dan Program Terintegrasi. Meskipun perhitungan matematis pada program UTS telah akurat, desain prosedural tanpa struktur penyimpanan menyebabkan data komponen sebelumnya tertimpa setiap kali pengguna memasukkan komponen baru.</p>
+  <p>Pada proyek Ujian Akhir Semester (UAS), program UTS dikembangkan secara berkesinambungan menjadi <strong>Sistem Manajemen Anggaran Kegiatan Versi 2.0</strong> dengan memanfaatkan <em>Array of Objects</em> dan paradigma <em>Object-Oriented Programming</em> (OOP) meliputi class, object, constructor, encapsulation, inheritance, dan class pengelola.</p>
+
+  <h3>1.2 Tujuan Pengembangan</h3>
+  <ol>
+    <li>Mengevaluasi kelemahan arsitektur prosedural UTS serta merancang perbaikan berbasis OOP.</li>
+    <li>Mengimplementasikan menu berulang 8 pilihan sehingga pengguna dapat menambah, melihat, mencari, mengubah, menghitung ulang, dan merekap data kapan saja.</li>
+    <li>Menerapkan hierarki inheritance (<code>KomponenAnggaran</code> sebagai parent abstract dengan child <code>KomponenTetap</code> dan <code>KomponenVariabel</code>) dengan batas toleransi berbeda.</li>
+    <li>Mengelola hingga 50 object di dalam array melalui class <code>AnggaranManager</code> dengan validasi kode unik, array kosong, data tidak ditemukan, dan kapasitas penuh.</li>
+    <li>Mengelola kolaborasi source code menggunakan Git (branch, commit bertahap, merge, tag rilis) dan mendokumentasikannya melalui GitHub Pages.</li>
+  </ol>
+
+  <h3>1.3 Deskripsi Studi Kasus 09 (Versi 2.0)</h3>
+  <p>Aplikasi mengelola komponen anggaran kegiatan mahasiswa yang dibedakan menjadi dua kategori biaya:</p>
+  <ul>
+    <li><strong>KomponenTetap:</strong> Biaya yang bersifat pasti seperti sewa gedung, honorarium pembicara, dan perizinan dengan batas toleransi kelebihan ketat sebesar <strong>5%</strong>.</li>
+    <li><strong>KomponenVariabel:</strong> Biaya yang berubah mengikuti kebutuhan lapangan seperti konsumsi, dekorasi, dan publikasi dengan batas toleransi kelebihan sebesar <strong>10%</strong>.</li>
+  </ul>
+  <div class="box">
+    <strong>Aturan Evaluasi Komponen:</strong><br>
+    &bull; <code>realisasi &lt; rencana</code> &rarr; Status <strong>Hemat</strong>, Keterangan <code>-</code>.<br>
+    &bull; <code>realisasi == rencana</code> &rarr; Status <strong>Tepat</strong>, Keterangan <code>-</code>.<br>
+    &bull; <code>realisasi &gt; rencana</code> &rarr; Status <strong>Melebihi Anggaran</strong>; jika kelebihan &le; toleransi class maka <strong>Perlu Evaluasi</strong>, jika &gt; toleransi maka <strong>Peringatan</strong>.
+  </div>
+</div>
+
+<!-- HALAMAN 3: BAB 2 EVALUASI PROGRAM UTS -->
+<div class="page-break">
+  <h2>BAB 2. EVALUASI PROGRAM UTS</h2>
+  <p>Berdasarkan hasil tinjauan terhadap source code UTS (<code>Modul-A/modul_a.cpp</code>, <code>Modul-B/modul_b.cpp</code>, dan <code>Integrasi/program_terintegrasi.cpp</code>), ditemukan 9 kekurangan utama beserta dampak dan rencana perbaikannya pada versi UAS:</p>
+  <table>
+    <thead>
+      <tr><th>No</th><th>Bagian UTS</th><th>Kekurangan</th><th>Dampak</th><th>Perbaikan pada UAS</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Variabel tunggal <code>anggaranRencana</code> &amp; <code>realisasi</code></td><td>Data komponen lama tertimpa saat iterasi baru</td><td>Daftar komponen tidak bisa ditampilkan ulang</td><td>Disimpan dalam array of objects <code>KomponenAnggaran* daftarData[50]</code></td></tr>
+      <tr><td>2</td><td>Perulangan <code>do...while</code> input</td><td>Alur hanya tanya lanjut (y/t), tanpa pilihan fitur</td><td>Pengguna tidak dapat memilih operasi lain</td><td>Menu utama berulang dengan 8 pilihan fitur</td></tr>
+      <tr><td>3</td><td>Tidak ada pencarian</td><td>Tidak ada mekanisme mencari satu pos anggaran</td><td>Bendahara sulit memeriksa satu komponen secara cepat</td><td>Pencarian linear <code>cariData()</code> berdasarkan kode</td></tr>
+      <tr><td>4</td><td>Tidak ada ubah data</td><td>Kesalahan input realisasi tidak dapat dikoreksi</td><td>Harus mengulang program dan input dari awal</td><td>Menu Ubah Realisasi (<code>ubahData()</code>) + hitung ulang otomatis</td></tr>
+      <tr><td>5</td><td>Rekap variabel akumulator di <code>main()</code></td><td>Angka rekap hanya dihitung saat input dan tidak dinamis</td><td>Rekap tidak bisa diperbarui jika data berubah</td><td><code>tampilkanRekapitulasi()</code> menelusuri ulang seluruh array</td></tr>
+      <tr><td>6</td><td>Satu batas toleransi 10%</td><td>Biaya tetap dan variabel diperlakukan sama</td><td>Pembengkakan pada biaya tetap kurang terkontrol</td><td>Child class <code>KomponenTetap</code> (5%) &amp; <code>KomponenVariabel</code> (10%)</td></tr>
+      <tr><td>7</td><td>Tidak ada kode unik</td><td>Komponen tidak punya identitas unik</td><td>Data ganda tidak terdeteksi</td><td>Setiap komponen memiliki kode unik; duplikasi ditolak</td></tr>
+      <tr><td>8</td><td>Validasi berulang di 3 berkas</td><td>Logika <code>cin.fail/clear/ignore</code> diduplikasi</td><td>Rentan bug buffer &amp; sulit dirawat</td><td>Fungsi bantu terpusat: <code>bacaTeks</code>, <code>bacaAngka</code>, <code>bacaPilihan</code></td></tr>
+      <tr><td>9</td><td>Logika menumpuk di <code>main()</code></td><td>Input, hitung, dan rekap tercampur dalam satu fungsi</td><td>Kode panjang dan sulit diuji per bagian</td><td>Modularisasi ke dalam 4 class dengan tanggung jawab tunggal</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- HALAMAN 4: BAB 3 ANALISIS KEBUTUHAN & STRUKTUR MENU -->
+<div class="page-break">
+  <h2>BAB 3. ANALISIS KEBUTUHAN UAS DAN STRUKTUR MENU</h2>
+  <h3>3.1 Kebutuhan Fungsional</h3>
+  <ul>
+    <li><strong>Kebutuhan dari UTS yang Dipertahankan:</strong> Validasi masukan (rencana &gt; 0, realisasi &ge; 0, nama/kode tidak boleh kosong, penolakan non-angka), rumus selisih dan persentase penyimpangan, penentuan status dan keterangan, serta rekapitulasi agregat kegiatan.</li>
+    <li><strong>Kebutuhan Baru Versi 2.0:</strong>
+      <ul>
+        <li>Penyimpanan data di memori hingga 50 object (demonstrasi awal minimal 10 object melalui <code>muatDataContoh()</code>).</li>
+        <li>Pembedaan jenis komponen (<code>KomponenTetap</code> 5% dan <code>KomponenVariabel</code> 10%).</li>
+        <li>Penanganan kondisi batas: array kosong, kapasitas penuh, kode duplikat, data tidak ditemukan, input negatif, dan pilihan menu tidak valid.</li>
+        <li>Perhitungan rekapitulasi tambahan: rata-rata rencana dan realisasi per komponen, realisasi tertinggi dan terendah, serta jumlah komponen per jenis.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3.2 Struktur Menu Minimum Aplikasi</h3>
+  <table>
+    <thead>
+      <tr><th>No</th><th>Pilihan Menu</th><th>Method Pengelola</th><th>Fungsi Utama</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Tambahkan Komponen</td><td><code>tambahData()</code></td><td>Validasi kapasitas/duplikat/input lalu instansiasi child class ke array</td></tr>
+      <tr><td>2</td><td>Tampilkan Seluruh Komponen</td><td><code>tampilkanSemua()</code></td><td>Menampilkan tabel seluruh object beserta jumlah Tetap &amp; Variabel</td></tr>
+      <tr><td>3</td><td>Cari Komponen</td><td><code>cariData()</code></td><td>Mencari kode menggunakan linear search dan mencetak detail object</td></tr>
+      <tr><td>4</td><td>Ubah Realisasi</td><td><code>ubahData()</code></td><td>Memperbarui realisasi lewat <code>setRealisasi()</code> dan menghitung ulang otomatis</td></tr>
+      <tr><td>5</td><td>Hitung Ulang Seluruh Komponen</td><td><code>hitungUlangSemua()</code></td><td>Memanggil <code>hitung()</code> pada setiap elemen array</td></tr>
+      <tr><td>6</td><td>Tampilkan Rekapitulasi</td><td><code>tampilkanRekapitulasi()</code></td><td>Menghitung total, rata-rata, statistik, ekstrem, dan kondisi akhir</td></tr>
+      <tr><td>7</td><td>Informasi Aplikasi</td><td><code>informasiAplikasi()</code></td><td>Menampilkan metadata kelompok, aturan toleransi, dan kapasitas</td></tr>
+      <tr><td>8</td><td>Keluar</td><td><em>Loop termination</em></td><td>Mengakhiri program dan membebaskan memori via destructor</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- HALAMAN 5: BAB 4 CLASS DIAGRAM -->
+<div class="page-break">
+  <h2>BAB 4. CLASS DIAGRAM</h2>
+  <p>Class diagram berikut dirancang sebelum implementasi source code final untuk memetakan relasi agregasi antara <code>AnggaranManager</code> dengan hierarki <code>KomponenAnggaran</code>, <code>KomponenTetap</code>, dan <code>KomponenVariabel</code>.</p>
+  <img src="../Class_diagram/class_diagram.png" alt="Class Diagram" class="diagram">
+  <p><small><strong>Keterangan Notasi:</strong> Tanda <code>-</code> menandakan <code>private</code>, <code>+</code> menandakan <code>public</code>, panah segitiga kosong menunjukkan pewarisan (<em>inheritance</em>), dan belah ketupat kosong menunjukkan agregasi <code>0..50</code> object pada <code>AnggaranManager</code>.</small></p>
+</div>
+
+<!-- HALAMAN 6: BAB 5 PENJELASAN CLASS & INHERITANCE -->
+<div class="page-break">
+  <h2>BAB 5. PENJELASAN CLASS, ENCAPSULATION, DAN INHERITANCE</h2>
+  <h3>5.1 Parent Class: <code>KomponenAnggaran</code></h3>
+  <p>Berperan sebagai <em>abstract base class</em> yang menampung 8 atribut <code>private</code> (<code>kode</code>, <code>nama</code>, <code>anggaranRencana</code>, <code>realisasi</code>, <code>selisih</code>, <code>persenPenyimpangan</code>, <code>status</code>, <code>keterangan</code>). Seluruh atribut dilindungi dengan akses <code>private</code> (<em>encapsulation</em>), dibaca melalui <em>getter</em> (<code>getKode()</code>, <code>getNama()</code>, <code>getStatus()</code>, dll.), dan realisasi hanya dapat diubah lewat <code>setRealisasi(double)</code> yang menolak nilai negatif sebelum memanggil <code>hitung()</code>.</p>
+
+  <h3>5.2 Child Class: <code>KomponenTetap</code> &amp; <code>KomponenVariabel</code></h3>
+  <p>Kedua child class mewarisi atribut dan method dari <code>KomponenAnggaran</code> serta mengimplementasikan tiga <em>pure virtual method</em>:</p>
+  <table>
+    <thead>
+      <tr><th>Method Virtual</th><th><code>KomponenTetap</code></th><th><code>KomponenVariabel</code></th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>getToleransi()</code></td><td><code>5.0</code> (5%)</td><td><code>10.0</code> (10%)</td></tr>
+      <tr><td><code>getJenis()</code></td><td><code>"Tetap"</code></td><td><code>"Variabel"</code></td></tr>
+      <tr><td><code>infoKhusus()</code></td><td>Biaya pasti (sewa, honor); batas toleransi ketat</td><td>Biaya berubah mengikuti kebutuhan (konsumsi, dekorasi)</td></tr>
+    </tbody>
+  </table>
+  <p>Karena method <code>hitung()</code> di parent memanggil <code>getToleransi()</code> secara polimorfik, kelebihan anggaran yang sama (misal <code>+7.50%</code>) otomatis menghasilkan keterangan <strong>Peringatan</strong> pada <code>KomponenTetap</code>, namun <strong>Perlu Evaluasi</strong> pada <code>KomponenVariabel</code>.</p>
+
+  <h3>5.3 Class Pengelola: <code>AnggaranManager</code></h3>
+  <p>Mengelola array of objects <code>KomponenAnggaran* daftarData[50]</code> dan counter <code>jumlahData</code>. Menggunakan method privat <code>cariIndex()</code> dan <code>tampilHeaderTabel()</code> untuk menjaga modularitas, serta menyediakan constructor dan destructor <code>~AnggaranManager()</code> untuk membebaskan memori dinamis saat aplikasi berakhir.</p>
+</div>
+
+<!-- HALAMAN 7: BAB 6 PENJELASAN ARRAY OF OBJECTS & FITUR -->
+<div class="page-break">
+  <h2>BAB 6. PENJELASAN ARRAY OF OBJECTS DAN FITUR APLIKASI</h2>
+  <h3>6.1 Struktur Array of Objects</h3>
+  <pre>const int KAPASITAS_MAKS = 50;
+KomponenAnggaran* daftarData[KAPASITAS_MAKS];
+int jumlahData;</pre>
+  <p>Dengan menyimpan pointer parent class di dalam satu array statis berkapasitas 50, program menghindari penggunaan array paralel dan mendukung penyimpanan campuran object <code>KomponenTetap</code> maupun <code>KomponenVariabel</code>. Program juga menyediakan 10 data contoh komponen anggaran (<code>T01</code>&ndash;<code>T05</code> Tetap dan <code>V01</code>&ndash;<code>V05</code> Variabel) melalui <code>muatDataContoh()</code>.</p>
+
+  <h3>6.2 Mekanisme Fitur Utama</h3>
+  <ul>
+    <li><strong>Tambah Data:</strong> Memeriksa kapasitas (<code>jumlahData &gt;= 50</code>) dan duplikasi kode (<code>cariIndex(kode) != -1</code>) sebelum mengalokasikan object baru.</li>
+    <li><strong>Pencarian Linear:</strong> <code>cariIndex()</code> memeriksa elemen dari indeks <code>0</code> hingga <code>jumlahData - 1</code> dan mengembalikan indeks pertama yang cocok atau <code>-1</code>.</li>
+    <li><strong>Ubah Realisasi &amp; Hitung Ulang:</strong> Memvalidasi angka baru <code>&ge; 0</code>, memperbarui lewat <code>setRealisasi()</code>, dan memicu perhitungan ulang instan.</li>
+    <li><strong>Rekapitulasi dari Array:</strong> Menjumlahkan total rencana/realisasi, penghematan, kelebihan, persentase penyerapan, rata-rata rencana/realisasi, realisasi tertinggi &amp; terendah, penyimpangan terbesar, dan menentukan kondisi akhir kegiatan.</li>
+  </ul>
+</div>
+
+<!-- HALAMAN 8: BAB 6 (LANJUTAN) TANGKAPAN LAYAR FITUR MENU -->
+<div class="page-break">
+  <h2>BAB 6 (LANJUTAN). TANGKAPAN LAYAR FITUR APLIKASI</h2>
+  <div class="grid2">
+    <div>
+      <strong>Menu 1: Tambah Komponen</strong>
+      <img src="../Fitur_Aplikasi/gambar/menu1_tambah.png" class="shot" alt="Menu 1">
+    </div>
+    <div>
+      <strong>Menu 2: Tampilkan Seluruh Komponen</strong>
+      <img src="../Fitur_Aplikasi/gambar/menu2_tampil.png" class="shot" alt="Menu 2">
+    </div>
+    <div>
+      <strong>Menu 3: Cari Komponen</strong>
+      <img src="../Fitur_Aplikasi/gambar/menu3_cari.png" class="shot" alt="Menu 3">
+    </div>
+    <div>
+      <strong>Menu 6: Rekapitulasi Anggaran</strong>
+      <img src="../Fitur_Aplikasi/gambar/menu6_rekap.png" class="shot" alt="Menu 6">
+    </div>
+  </div>
+</div>
+
+<!-- HALAMAN 9: BAB 7 PENGUJIAN 15 SKENARIO -->
+<div class="page-break">
+  <h2>BAB 7. PENGUJIAN APLIKASI (15 SKENARIO WAJIB)</h2>
+  <p>Seluruh 15 skenario uji minimum telah dijalankan terhadap berkas kompilasi <code>anggaran_uas.exe</code> menggunakan kompiler <code>g++ 16.2.0</code> (<code>-Wall -Wextra -std=c++17</code>) dengan hasil 100% berhasil:</p>
+  <table>
+    <thead>
+      <tr><th>No</th><th>Skenario Uji</th><th>Masukan Utama</th><th>Hasil Aktual</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Tambah data normal</td><td><code>V10</code>, Variabel, 1jt, 1,075jt</td><td>Tersimpan (1/50), status Melebihi, Perlu Evaluasi</td><td>Berhasil</td></tr>
+      <tr><td>2</td><td>Kode duplikat</td><td>Input ulang kode <code>T10</code></td><td>Ditolak: kode sudah digunakan</td><td>Berhasil</td></tr>
+      <tr><td>3</td><td>Array penuh</td><td>Isi 50 data lalu tambah ke-51</td><td>Ditolak: kapasitas penuh (maks 50)</td><td>Berhasil</td></tr>
+      <tr><td>4</td><td>Array kosong</td><td>Mulai kosong, akses menu 2&ndash;6</td><td>Menampilkan pesan array kosong tanpa crash</td><td>Berhasil</td></tr>
+      <tr><td>5</td><td>Tampilkan array berisi data</td><td>10 data contoh, menu <code>2</code></td><td>Tabel 10 komponen &amp; ringkasan Tetap/Variabel tampil</td><td>Berhasil</td></tr>
+      <tr><td>6</td><td>Cari data tersedia</td><td>Menu <code>3</code>, kode <code>T03</code></td><td>Ditemukan di indeks ke-2 beserta detail</td><td>Berhasil</td></tr>
+      <tr><td>7</td><td>Cari data tidak tersedia</td><td>Menu <code>3</code>, kode <code>X99</code></td><td>Pesan tidak ditemukan, kembali ke menu</td><td>Berhasil</td></tr>
+      <tr><td>8</td><td>Ubah data tersedia</td><td>Menu <code>4</code>, <code>T03</code> &rarr; <code>1900000</code></td><td>Realisasi berubah, status otomatis jadi Hemat</td><td>Berhasil</td></tr>
+      <tr><td>9</td><td>Ubah data tidak tersedia</td><td>Menu <code>4</code>, kode <code>Z99</code></td><td>Pesan tidak ditemukan, kembali ke menu</td><td>Berhasil</td></tr>
+      <tr><td>10</td><td>Input negatif</td><td>Rencana <code>-500</code>, realisasi <code>-100</code>, ubah <code>-200</code></td><td>Semua angka negatif ditolak</td><td>Berhasil</td></tr>
+      <tr><td>11</td><td>Pilihan menu tidak valid</td><td>Menu <code>0</code>, <code>9</code>, <code>abc</code></td><td>Ditolak tanpa menghentikan program</td><td>Berhasil</td></tr>
+      <tr><td>12</td><td>Child class 1 (<code>KomponenTetap</code>)</td><td><code>T10</code>, +7.50% (batas 5%)</td><td>Keterangan <em>Peringatan</em></td><td>Berhasil</td></tr>
+      <tr><td>13</td><td>Child class 2 (<code>KomponenVariabel</code>)</td><td><code>V10</code>, +7.50% (batas 10%)</td><td>Keterangan <em>Perlu Evaluasi</em></td><td>Berhasil</td></tr>
+      <tr><td>14</td><td>Rekapitulasi beberapa object</td><td>Menu <code>6</code> pada 10 data setelah ubah <code>T03</code></td><td>Rencana Rp20,25jt, Realisasi Rp19,94jt, Kondisi Hemat</td><td>Berhasil</td></tr>
+      <tr><td>15</td><td>Keluar dari aplikasi</td><td>Menu <code>8</code></td><td>Program berhenti bersih (exit code 0)</td><td>Berhasil</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- HALAMAN 10: BAB 7 (LANJUTAN) PERBANDINGAN UTS & UAS -->
+<div class="page-break">
+  <h2>BAB 7 (LANJUTAN). PERBANDINGAN UTS DAN UAS</h2>
+  <table>
+    <thead>
+      <tr><th>Aspek</th><th>Versi UTS (Prosedural)</th><th>Versi UAS 2.0 (Array &amp; OOP)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Struktur Kode</td><td>Satu fungsi <code>main()</code></td><td>4 Class (<code>KomponenAnggaran</code>, <code>KomponenTetap</code>, <code>KomponenVariabel</code>, <code>AnggaranManager</code>)</td></tr>
+      <tr><td>Penyimpanan</td><td>Variabel tunggal (data tertimpa)</td><td>Array of objects <code>KomponenAnggaran* daftarData[50]</code></td></tr>
+      <tr><td>Alur Aplikasi</td><td>Linier tanya ulang (y/t)</td><td>Menu interaktif berulang 8 pilihan</td></tr>
+      <tr><td>Pencarian &amp; Ubah</td><td>Tidak tersedia</td><td>Linear search berdasarkan kode &amp; ubah realisasi + hitung ulang</td></tr>
+      <tr><td>Toleransi</td><td>Tunggal 10% untuk semua</td><td>Polimorfik: Tetap 5%, Variabel 10%</td></tr>
+      <tr><td>Rekapitulasi</td><td>Akumulator permanen saat input</td><td>Dihitung ulang dinamis dari seluruh isi array</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div>
+      <strong>Tampilan UTS (Rekap Akhir)</strong>
+      <img src="../Perbandingan_UTS_&_UAS/gambar/uts_rekap.png" class="shot" alt="UTS Rekap">
+    </div>
+    <div>
+      <strong>Tampilan UAS 2.0 (Menu &amp; Tabel)</strong>
+      <img src="../Perbandingan_UTS_&_UAS/gambar/uas_tampil_semua.png" class="shot" alt="UAS Tampil Semua">
+    </div>
+  </div>
+</div>
+
+<!-- HALAMAN 11: BAB 8 KONTRIBUSI, KENDALA, SOLUSI, KESIMPULAN -->
+<div class="page-break">
+  <h2>BAB 8. KONTRIBUSI, KENDALA, SOLUSI, DAN KESIMPULAN</h2>
+  <h3>8.1 Kontribusi Anggota &amp; Riwayat Git</h3>
+  <table>
+    <thead>
+      <tr><th>Anggota</th><th>Branch</th><th>Kontribusi Utama</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Nadin Arifa Salsabila</strong><br>(322610009)</td><td><code>dev-nadin</code><br>(Merge PR #1)</td><td>Evaluasi UTS, analisis kebutuhan, class diagram, parent/child class (<code>tahap1</code>&ndash;<code>tahap5</code>), dokumentasi OOP dan perbandingan.</td></tr>
+      <tr><td><strong>Bryant Anthony Kores Obhetan</strong><br>(322610003)</td><td><code>dev-bryant</code><br>(Merge #2)</td><td><code>AnggaranManager</code>, array of objects, menu 1&ndash;8, pencarian linear, ubah &amp; hitung ulang, rekapitulasi, pengujian 15 skenario, dokumentasi array/fitur/AI/kontribusi, GitHub Pages UAS, dan Laporan Akhir PDF.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.2 Kendala dan Solusi</h3>
+  <ul>
+    <li><strong>Efek Samping Presisi <code>cout</code>:</strong> Pemanggilan <code>setprecision(0)</code> pada pesan validasi angka sempat mengubah format desimal global; diatasi dengan menyimpan dan memulihkan <code>cout.precision()</code>.</li>
+    <li><strong>Validasi Input Campuran:</strong> Input seperti <code>12abc</code> berpotensi lolos pada <code>cin &gt;&gt;</code>; diatasi dengan membaca baris via <code>getline()</code> lalu mem-parsing dengan <code>istringstream</code>.</li>
+    <li><strong>Kebocoran Memori Pointer:</strong> Alokasi dinamis <code>new</code> di array pointer diatasi dengan destructor <code>~AnggaranManager()</code> yang menghapus seluruh elemen aktif.</li>
+  </ul>
+
+  <h3>8.3 Kesimpulan</h3>
+  <p>Pengembangan proyek dari UTS ke UAS berhasil mentransformasikan program prosedural menjadi aplikasi OOP yang terstruktur, aman terhadap input salah dan kondisi batas array, serta mudah dikembangkan (tinggal menambah child class baru jika diperlukan jenis komponen baru).</p>
+</div>
+
+<!-- HALAMAN 12: BAB 9 PERNYATAAN PENGGUNAAN AI & BAB 10 LAMPIRAN -->
+<div>
+  <h2>BAB 9. PERNYATAAN PENGGUNAAN KECERDASAN BUATAN (AI)</h2>
+  <p>Kelompok 09 menggunakan <strong>Google Gemini / Antigravity AI Assistant</strong> sebagai alat bantu konsultasi konsep, peninjauan sintaks, dan verifikasi dokumentasi sesuai Kebijakan Penggunaan AI:</p>
+  <ul>
+    <li><strong>Tujuan:</strong> Memverifikasi manajemen pointer array of objects, validasi input <code>istringstream</code>, serta skrip uji 15 skenario.</li>
+    <li><strong>Perubahan Mahasiswa:</strong> Mahasiswa menolak penggunaan struktur di luar desain seperti <code>std::vector</code>, mempertahankan array statis berkapasitas 50, memperbaiki bug presisi <code>cout</code> pada <code>bacaAngka()</code>, serta mengompilasi dan menguji seluruh 15 skenario langsung pada executable lokal.</li>
+    <li><strong>Akuntabilitas:</strong> Seluruh anggota memahami cara kerja setiap class dan siap menjelaskan maupun memodifikasi source code pada sesi verifikasi individual.</li>
+  </ul>
+
+  <h2>BAB 10. LAMPIRAN &amp; TAUTAN REPOSITORY</h2>
+  <ul>
+    <li><strong>Repository GitHub:</strong> <code>https://github.com/nadinarifa/uts_alpro</code></li>
+    <li><strong>GitHub Pages (UTS &amp; UAS):</strong> <code>https://nadinarifa.github.io/uts_alpro/</code> dan <code>uas.html</code></li>
+    <li><strong>Release UTS &amp; UAS:</strong> Tag <code>v1.0-UTS</code> dan <code>v2.0-UAS</code></li>
+    <li><strong>Source Code Final UAS:</strong> <code>UAS/Source-Code/anggaran_uas.cpp</code></li>
+    <li><strong>Kompilasi &amp; Eksekusi:</strong> <code>g++ -Wall -Wextra -std=c++17 UAS/Source-Code/anggaran_uas.cpp -o anggaran_uas &amp;&amp; ./anggaran_uas</code></li>
+  </ul>
+</div>
+
+</body>
+</html>
