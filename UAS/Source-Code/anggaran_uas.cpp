@@ -255,6 +255,23 @@ private:
         return -1;
     }
 
+    bool tambahKomponenLangsung(int jenis, const string& kode, const string& nama,
+                                double rencana, double realisasi) {
+        if (jumlahData >= KAPASITAS_MAKS || cariIndex(kode) != -1 ||
+            rencana <= 0 || realisasi < 0) {
+            return false;
+        }
+        if (jenis == 1) {
+            daftarData[jumlahData] = new KomponenTetap(kode, nama, rencana, realisasi);
+        } else if (jenis == 2) {
+            daftarData[jumlahData] = new KomponenVariabel(kode, nama, rencana, realisasi);
+        } else {
+            return false;
+        }
+        jumlahData++;
+        return true;
+    }
+
 public:
     AnggaranManager() {
         jumlahData = 0;
@@ -273,12 +290,57 @@ public:
     int getJumlahData() const {
         return jumlahData;
     }
+
+    void muatDataContoh() {
+        tambahKomponenLangsung(1, "T01", "Sewa Gedung Aula", 5000000, 5000000);
+        tambahKomponenLangsung(1, "T02", "Honorarium Pembicara", 3000000, 2800000);
+        tambahKomponenLangsung(1, "T03", "Sewa Sound System", 2000000, 2150000);
+        tambahKomponenLangsung(1, "T04", "Sewa Proyektor", 1000000, 1040000);
+        tambahKomponenLangsung(1, "T05", "Biaya Perizinan", 750000, 750000);
+        tambahKomponenLangsung(2, "V01", "Konsumsi Peserta", 4000000, 4300000);
+        tambahKomponenLangsung(2, "V02", "Dekorasi Panggung", 1500000, 1250000);
+        tambahKomponenLangsung(2, "V03", "Publikasi & Spanduk", 800000, 950000);
+        tambahKomponenLangsung(2, "V04", "Perlengkapan & ATK", 1200000, 1050000);
+        tambahKomponenLangsung(2, "V05", "Dokumentasi & Media", 1000000, 900000);
+    }
+
+    void tambahData() {
+        cout << endl << "=== TAMBAH KOMPONEN ANGGARAN ===" << endl;
+        if (jumlahData >= KAPASITAS_MAKS) {
+            cout << "[GAGAL] Kapasitas penyimpanan penuh (maksimal " << KAPASITAS_MAKS << " komponen)." << endl;
+            return;
+        }
+
+        string kode = bacaTeks("Kode komponen (unik, misal T06/V06): ");
+        if (cariIndex(kode) != -1) {
+            cout << "[GAGAL] Kode komponen '" << kode << "' sudah digunakan. Penambahan ditolak." << endl;
+            return;
+        }
+
+        string nama = bacaTeks("Nama komponen                       : ");
+        cout << "Pilih jenis komponen:" << endl;
+        cout << "  1. Komponen Tetap (Toleransi " << TOLERANSI_TETAP << "%)" << endl;
+        cout << "  2. Komponen Variabel (Toleransi " << TOLERANSI_VARIABEL << "%)" << endl;
+        int jenis = bacaPilihan("Pilihan jenis (1/2)                 : ", 1, 2);
+
+        double rencana = bacaAngka("Anggaran rencana (Rp, > 0)          : ", 0.0, true);
+        double realisasi = bacaAngka("Realisasi pengeluaran (Rp, >= 0)    : ", 0.0, false);
+
+        if (tambahKomponenLangsung(jenis, kode, nama, rencana, realisasi)) {
+            cout << endl << "[BERHASIL] Komponen '" << kode << "' berhasil ditambahkan ("
+                 << jumlahData << "/" << KAPASITAS_MAKS << ")." << endl;
+            daftarData[jumlahData - 1]->tampilDetail();
+        } else {
+            cout << "[GAGAL] Terjadi kesalahan saat menyimpan komponen." << endl;
+        }
+    }
 };
 
 int main() {
     cout << fixed << setprecision(2);
     AnggaranManager manager;
-    cout << "Inisialisasi AnggaranManager berhasil. Jumlah data awal: "
+    manager.muatDataContoh();
+    cout << "Data contoh dimuat. Jumlah data: "
          << manager.getJumlahData() << "/" << KAPASITAS_MAKS << endl;
     return 0;
 }
